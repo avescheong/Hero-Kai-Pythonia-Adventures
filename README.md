@@ -16,6 +16,7 @@ Kids remember *why* a command matters when it saves a village or bonds a friend:
 - Variables (`=`), unpacking (`a, b, c = ...`), comments (`#`), data types (`type()`), math runes (`+ - * /`), comparisons (`> < ==`), and branching (`if / elif / else`) each solve a concrete story challenge across **12 illustrated realms (`ENV_R00` – `ENV_R11`)**.
 
 ### 2. Built for Every Young Reader (Beginner & Advance Modes)
+- **Bilingual Story Trailer (`Watch Story Trailer` / `觀看故事預告片`)**: Featured on `index.html` with a desktop Hero mini-card (plus mobile/tablet quick CTA), a dedicated **Prologue Briefing** theater section between Act I and Act II, and a **Bilingual Cinema Modal**—streaming `+faststart` `1080p` EN (`2:36`) and `繁體中文` (`2:27`) trailers with automatic language sync and soothing BGM ducking.
 - **52 Full-Color Illustrated Scenes** across **13 Chapters** (Prologue, Spells 1–11, Epilogue), viewable both in the 5-act interactive handscroll on `index.html` and in **26 dedicated chapter pages** (`chapters/chapter-01.html` – `chapter-13.html`).
 - **🌱 Beginner Mode** (`chapter-XX.html`): Crisp, approachable picture-book narration paired with 4 scenes per chapter and interactive spell sandboxes.
 - **📚 Advance Mode** (`chapter-XX-advance.html`): Full-screen scroll-unfolding story beats with rich, atmospheric narration from the complete saga—switchable live between Beginner and Advance on any chapter page.
@@ -36,7 +37,7 @@ Switch effortlessly between **English**, **Traditional Chinese (`繁體中文`)*
 ### 5. Kai's Pythonia Adventure Webtoon Comic (`comic.html`) — A Story Kids Can Remember
 Some kids remember a picture better than a paragraph, so every Python class also has a **comic version of the story**. The comic retells the whole adventure as a seamless, phone-friendly **vertical Webtoon** (swipe down to read), so a child can re-read "the day Kai learned `print()`" at home and recall the spell the next time they code.
 
-- **13 Episodes (`EP00` – `EP12`), 73 Pages** — Prologue, Spells 1–11 and the Grand Finale, each matching a class and a story chapter.
+- **Vol. 1 & Vol. 2 — 20 Bilingual Episodes (`EP00` – `EP19`)** — Prologue, Vol. 1 Spells 1–11 & Grand Finale (`EP00`–`EP12`), plus Vol. 2 Python Side-Quests (`EP13`–`EP19`).
 - **Remember the Class Through the Story** — each episode is built around one spell, shown as part of the plot instead of a rule to memorize:
 
   | Episode | Spell in the Story | What the Kids Remember |
@@ -54,11 +55,13 @@ Some kids remember a picture better than a paragraph, so every Python class also
   | **EP10** | SIGHT — `> < ==` | The Eye of Truth on the Twin Illusion Paths |
   | **EP11** | FATE — `if / elif / else` | The Final Crossroads and the Golden Colon Gates |
   | **EP12** | The Grand Finale | All 11 spells united — birth of the True Guardian |
+  | **EP13–EP19** | Vol. 2 Quests (`V2·01` – `V2·07`) | Variables & clamp, floats & `input()`, `if` vs `elif`, `int()` casting, boolean logic, indentation & `>=`, and multi-assign |
 
+- **Living Biome Hyperframe & Realm Companion Stage** — immersive episode-reactive biome backdrops, subtle peripheral particles, parallax archways, desktop Realm Companion navigation rail, and `Living | Subtle | Off` comfort modes.
 - **Live Spell Portal at the end of every episode** — kids tap the code pieces (or type), press **Cast Spell**, and see the spell work straight away. Each portal also offers **📖 Read Story Chapter** (`chapters/chapter-XX.html`) and **✨ Launch Interactive Sanctuary** (`sanctuaries/Scroll_XX_…`) to keep practising.
-- **Spell Passport (13 Seals)** — each spell cast earns a golden seal, giving kids a small goal to collect and a reason to come back.
+- **Spell Passport (20 Seals)** — each spell cast earns a golden seal across Vol. 1 and Vol. 2, giving kids a goal to collect and a reason to come back.
 - **11 Spells Grimoire** — a one-page picture cheat sheet of all eleven spells, always one tap away.
-- **73-Page Printable PDF** — the full bilingual comic edition for printing or reading offline.
+- **Printable PDF Editions** — bilingual comic PDFs packaged under `comics/` for printing or reading offline.
 - **Bilingual `EN` / `繁體中文` / `雙語`** — the same switcher as the main site, applied to episode titles, summaries and controls.
 - **Made for phones and quiet reading** — resumes where the child stopped, hands-free **Auto-Scroll**, backdrop themes (Forest, Cinema, Parchment), strip width and brightness controls, episode likes, and keyboard shortcuts on desktop (press `?`).
 - **Same soothing music as the storybook** — `assets/audio/peaceful.mp3` starts on the first tap, with one **Music: ON/OFF** switch whose setting is shared with the storybook.
@@ -95,24 +98,28 @@ Pure static HTML / CSS / JavaScript — **no Node.js, no bundler, no backend dat
 
 ```text
 Hero_Kai_Story_Website/
-├── index.html                      # Storybook Home (5-act handscroll, 52-scene reader, Codex & Certificate)
+├── LICENSE                         # MIT License (Copyright (c) 2026 Cheong Hon Loong)
+├── CHANGELOG.md                    # Release history (v3.0.0+)
+├── index.html                      # Storybook Home (5-act handscroll, Story Trailer, 52-scene reader & Certificate)
 ├── hub.html                        # Learning Hub (Hero Spell Console, 12 NPC Cards, 12 Sanctuaries, Cinema, Teacher Mode)
-├── comic.html                      # Webtoon Comic Reader (13 episodes, Spell Portals, Spell Passport, Grimoire)
+├── comic.html                      # Webtoon Comic Reader (Vol. 1 & 2 · 20 episodes, Hyperframe Stage, Spell Passport)
 ├── webtoon_manifest.json           # Comic episode list, titles, sizes & image tiles
 ├── netlify.toml                    # Netlify static publish & cache headers for /assets/* and /sanctuaries/*
+├── _redirects                      # Netlify SPA fallback routing rule
 ├── scrollcraft.css                 # Scrollytelling visual styles, responsive layout & reduced-motion support
 ├── scrollcraft.js                  # Scroll-driven video scrubbing, pan rails, cue reveals & motion engine
 ├── MODULAR_ARCHITECTURE_PLAN.md    # Modular CSS/JS architecture & maintenance reference
 ├── .nojekyll                       # Clean static hosting compatibility
 ├── css/
-│   ├── 01-tokens-base.css .. 06-responsive.css     # Standalone domain-scoped stylesheets (storybook)
-│   └── 01-comic-tokens.css .. 06-comic-responsive.css # Comic reader stylesheets
+│   ├── 01-tokens-base.css .. 06-responsive.css      # Core storybook stylesheets
+│   ├── 08-intro-briefing.css                        # Bilingual Story Trailer theater & cinema modal
+│   └── 01-comic-tokens.css .. 07-comic-hyperframe.css # Comic reader & Living Biome Hyperframe styles
 ├── js/
-│   ├── main.js                                     # Storybook application bootstrapper
-│   ├── app.js                                      # Comic reader bootstrapper (modules in js/modules/*.module.js)
-│   ├── core/                                       # Bilingual i18n dictionary, app state store & module registry
-│   ├── data/                                       # Offline file:// safe fallbacks (world & Jing Si)
-│   └── modules/                                    # Audio, scrollmap, Citadel VFX, reader, codex & PNG seal exporter
+│   ├── main.js                                      # Storybook application bootstrapper
+│   ├── app.js                                       # Comic reader bootstrapper (modules in js/modules/*.module.js)
+│   ├── core/                                        # Bilingual i18n dictionary, app state store & module registry
+│   ├── data/                                        # Offline file:// safe fallbacks (world & Jing Si)
+│   └── modules/                                     # Audio, scrollmap, Citadel VFX, intro-briefing, reader, codex & seal exporter
 ├── chapters/
 │   ├── chapter-01.html .. chapter-13.html          # Beginner chapter readers (4 scenes + spell box + Sanctuary CTA)
 │   └── chapter-01-advance.html .. -13-advance.html # Advance chapter readers (scroll-unfolding full story + Sanctuary CTA)
@@ -121,13 +128,14 @@ Hero_Kai_Story_Website/
 ├── data/
 │   ├── world.json                  # Canonical story, cast, 12 realms, 52 scenes & 11 Python spells
 │   └── jingsi_aphorisms.json       # Bilingual Jing Si Aphorisms (EN / 繁體中文) for the take-home certificate
-├── comics/                         # Comic cover, 13 full-episode strips (EP00–EP12) & Spell Grimoire poster
+├── comics/                         # Comic covers, 20 episode strips (EP00–EP19), PDFs & Spell Grimoire poster
 └── assets/
     ├── episodes/                   # Comic episodes sliced into fast-loading WebP tiles for phones
-    ├── scenes/                     # 52 illustrated WebP storybook panels (01_PRO_S01.webp .. 52_CH11_S04.webp)
+    ├── scenes/ & scenes-mobile/    # 52 illustrated WebP storybook panels (1280×720 desktop & 768×1376 portrait)
     ├── cast/                       # 8 character portraits (used in chapters, codex & certificate)
-    ├── hub/                        # 16 cohesive painterly NPC portraits, exercise covers & spellbook banner
+    ├── hub/                        # Cohesive painterly NPC portraits, exercise covers & spellbook banner
     ├── animations/                 # 5 Full HD MP4 story clips (Hero Vortex backdrop & Story Cinema modal)
+    ├── introvideo/                 # Bilingual Story Trailer +faststart MP4s (EN & 繁體中文) + WebP posters
     ├── audio/                      # spinning-in-three.mp3 (Hub & Sanctuaries), peaceful.mp3 (Storybook) & spell-chime.mp3
     └── *.mp4 / *.webp / *.png      # Hero scrub clips, Citadel charge battle clip, posters & rail cards
 ```
@@ -156,3 +164,9 @@ Connected to `Hero-Kai-Pythonia-Adventures` and published at `https://kaipy.netl
 - Learning Hub: `https://kaipy.netlify.app/hub.html`
 - Webtoon Comic: `https://kaipy.netlify.app/comic.html`
 - Interactive Sanctuaries: `https://kaipy.netlify.app/sanctuaries/Scroll_01_VOICE_Sanctuary.html` .. `Scroll_11_EPILOGUE_Sanctuary.html`
+
+---
+
+## License
+
+This project is released under the [MIT License](LICENSE) — `Copyright (c) 2026 Cheong Hon Loong`.
