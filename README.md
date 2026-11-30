@@ -1,5 +1,7 @@
 # Hero Kai · Pythonia: The Eleven Spells of Kindness
 
+> 🌐 **Part of the [avescheong Unified Ecosystem Hub](https://avescheong.github.io/GitHub_Aves_Cheong/)** — explore the live interactive map, 3D Cosmos, and all connected projects.
+
 [![Release](https://img.shields.io/badge/release-v3.0.0-ffd285?style=flat-square&labelColor=0b1612)](https://github.com/avescheong/Hero-Kai-Pythonia-Adventures/releases/tag/v3.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8cf0bd?style=flat-square&labelColor=0b1612)](LICENSE)
 [![Live Site](https://img.shields.io/badge/Netlify-kaipy.netlify.app-79d8e6?style=flat-square&labelColor=0b1612)](https://kaipy.netlify.app/)
