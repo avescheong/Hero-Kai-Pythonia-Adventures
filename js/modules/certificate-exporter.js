@@ -254,9 +254,9 @@
 
         /* Jing Si Aphorism Plaque */
         const boxX = 320;
-        const boxY = noteText ? 278 : 252;
+        const boxY = noteText ? 286 : 252;
         const boxW = 564;
-        const boxH = 138;
+        const boxH = noteText ? 134 : 142;
         roundRectPath(ctx, boxX, boxY, boxW, boxH, 16);
         ctx.fillStyle = "rgba(8, 17, 13, 0.72)";
         ctx.fill();
@@ -303,6 +303,9 @@
       };
 
       sealKaiImg.addEventListener("load", drawSealCanvas);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(drawSealCanvas).catch(() => {});
+      }
 
       const exportCertDataUrl = () => {
         drawSealCanvas();
@@ -355,6 +358,7 @@
           if (lbCap) lbCap.textContent = state.lang === "zh-Hant" ? "專屬守咒人證書預覽 (960x540)" : "Spellkeeper Certificate Preview (960x540)";
           if (lbPrev) lbPrev.disabled = true;
           if (lbNext) lbNext.disabled = true;
+          lbEl.dataset.mode = "certificate";
           lbEl.hidden = false;
           document.body.style.overflow = "hidden";
           if (lbClose) lbClose.focus();

@@ -10,14 +10,36 @@
 }
 
 /* ---- Widescreen Webtoon Series Hero ------------------------------------- */
+.btn-webtoon-ghost {
+  appearance: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 16px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid rgba(244, 239, 228, 0.24);
+  color: var(--sc-ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.btn-webtoon-ghost:hover {
+  border-color: var(--kc-gold);
+  color: var(--kc-gold);
+  background: rgba(255, 210, 133, 0.08);
+}
+
 .hub-hero {
   position: relative;
-  min-height: 490px;
+  min-height: 460px;
   display: flex;
   align-items: flex-end;
   padding: 96px 24px 44px;
   overflow: hidden;
-  border-bottom: 1px solid var(--kc-border);
+  border-bottom: 1px solid rgba(140, 240, 189, 0.14);
 }
 
 .hub-hero__bg {
@@ -158,8 +180,24 @@
 .hub-cta-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 6px;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 8px;
+}
+
+.hub-cta-sublink {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sc-ink-soft);
+  text-decoration: none;
+  padding: 6px 4px;
+  transition: color 160ms ease;
+}
+
+.hub-cta-sublink:hover {
+  color: var(--kc-gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .btn-webtoon-primary {
@@ -247,6 +285,7 @@
   font-family: var(--sc-font-mono);
   font-size: 0.78rem;
   color: var(--sc-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Episode Section Header + Filters */
@@ -280,11 +319,22 @@
   background: var(--sc-surface);
   color: var(--sc-ink);
   font-size: 0.84rem;
-  min-width: 210px;
+  min-width: 224px;
 }
 
 .search-input::placeholder {
   color: var(--sc-ink-muted);
+}
+
+.filter-seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(8, 17, 13, 0.78);
+  border: 1px solid var(--kc-border);
 }
 
 .filter-pill {
@@ -297,10 +347,19 @@
   color: var(--sc-ink-soft);
   font-size: 0.78rem;
   font-weight: 600;
-  transition: all 150ms ease;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
-.filter-pill[aria-pressed="true"] {
+.filter-seg-group .filter-pill {
+  border: 0;
+  background: transparent;
+  padding: 6px 12px;
+}
+
+.filter-pill[aria-pressed="true"],
+.filter-seg-group .filter-pill[aria-pressed="true"] {
   background: rgba(140, 240, 189, 0.18);
   border-color: var(--sc-accent);
   color: var(--sc-accent);
@@ -346,6 +405,7 @@
   font-family: var(--sc-font-mono);
   font-size: 0.72rem;
   color: var(--sc-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .ep-card {

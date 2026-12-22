@@ -36,60 +36,66 @@
   <!-- Same soothing background music as the main storybook site -->
   <audio id="kc-bgm-audio" src="assets/audio/peaceful.mp3" loop preload="auto"></audio>
 
-  <!-- Fixed Top-Left Brand Seal -->
-  <a class="kc-seal" id="kc-seal-home" href="#hub" aria-label="Return to Webtoon Series Hub">
-    <span class="kc-seal__stamp" aria-hidden="true">11</span>
-    <span class="kc-seal__meta">
-      <span class="kc-seal__title" data-i18n="sealTitle">Hero Kai Webtoon</span>
-      <span class="kc-seal__sub" data-i18n="sealSub">Vol. 1 &amp; 2 · 20 Episodes</span>
-    </span>
-  </a>
+  <!-- Unified Quiet Top Header (Matches index.html & hub.html) -->
+  <header class="kc-header" id="kc-header">
+    <a class="kc-seal" id="kc-seal-home" href="#hub" aria-label="Return to Webtoon Series Hub">
+      <span class="kc-seal__stamp" aria-hidden="true">11</span>
+      <span class="kc-seal__meta">
+        <span class="kc-seal__title" data-i18n="sealTitle">Hero Kai · Pythonia</span>
+      </span>
+    </a>
 
-  <!-- Fixed Top-Right Control Bar -->
-  <div class="kc-topbar-right">
-    <div class="kc-controls-row">
-      <a class="kc-hub-pill" id="kc-parent-site-link" href="./index.html" data-i18n="backToSite">🏰 Pythonia Site</a>
-      <div class="kc-lang-switch" role="group" aria-label="Language selection">
-        <button class="kc-lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-        <button class="kc-lang-btn" type="button" data-lang-btn="zh-Hant" aria-pressed="false">繁體中文</button>
-        <button class="kc-lang-btn" type="button" data-lang-btn="dual" aria-pressed="true">雙語</button>
-      </div>
-      <button class="kc-ctrl-btn" type="button" id="kc-sound-btn" data-active="true" aria-pressed="true">
-        <span aria-hidden="true">♪</span>
-        <span data-i18n="soundOn">Music: ON</span>
-      </button>
-      <button class="kc-ctrl-btn" type="button" id="kc-menu-btn" aria-expanded="false" aria-controls="kc-nav-panel">
-        <span data-i18n="menuBtn">Menu</span> ▾
-      </button>
-    </div>
-
-    <nav class="kc-nav__panel" id="kc-nav-panel" aria-label="Comic Navigation" hidden>
-      <button class="kc-nav__link kc-nav__link--hub" type="button" id="nav-go-hub">
-        <span data-i18n="navComicHub">📖 Series Hub &amp; Episodes</span>
-        <span class="kc-nav__idx">20 EP</span>
-      </button>
-      <button class="kc-nav__link" type="button" id="nav-open-passport">
-        <span>🏅 Collectible Spell Passport</span>
-        <span class="kc-nav__idx">SEALS</span>
-      </button>
-      <button class="kc-nav__link" type="button" id="nav-open-grimoire">
-        <span data-i18n="navGrimoire">📜 11 Spells Grimoire</span>
-        <span class="kc-nav__idx">BONUS</span>
-      </button>
-      <a class="kc-nav__link" id="nav-link-storybook" href="./index.html">
-        <span data-i18n="navStorybook">✨ Interactive Storybook ↗</span>
-        <span class="kc-nav__idx">SITE</span>
-      </a>
-      <a class="kc-nav__link" id="nav-link-hub" href="./hub.html">
-        <span data-i18n="navLearningHub">🏰 Learning Hub &amp; 12 Sanctuaries ↗</span>
-        <span class="kc-nav__idx">HUB</span>
-      </a>
-      <a class="kc-nav__link" id="nav-download-pdf" href="https://drive.google.com/file/d/1bxT5o4bu6-YPnuiRILRkUxM3-lLx1x7P/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="navPdf">📥 Download 73-Page PDF ↗</span>
-        <span class="kc-nav__idx">6.7MB</span>
-      </a>
+    <nav class="kc-world-nav" aria-label="Pythonia worlds">
+      <a class="kc-world-link" id="kc-parent-site-link" href="./index.html" data-i18n="worldStorybook">Storybook</a>
+      <a class="kc-world-link is-active" href="#hub" aria-current="page" data-i18n="worldComic">Webtoon Comic</a>
+      <a class="kc-world-link" href="./hub.html" data-i18n="worldHub">Learning Hub</a>
     </nav>
-  </div>
+
+    <div class="kc-topbar-right">
+      <div class="kc-controls-row">
+        <div class="kc-lang-switch" role="group" aria-label="Language selection">
+          <button class="kc-lang-btn" type="button" data-lang-btn="en" aria-pressed="false">EN</button>
+          <button class="kc-lang-btn" type="button" data-lang-btn="zh-Hant" aria-pressed="false">繁中</button>
+          <button class="kc-lang-btn" type="button" data-lang-btn="dual" aria-pressed="true">雙語</button>
+        </div>
+        <button class="kc-ctrl-btn" type="button" id="kc-sound-btn" data-active="true" aria-pressed="true">
+          <span aria-hidden="true">♪</span>
+          <span class="kc-sound-label" data-i18n="soundOn">Music</span>
+        </button>
+        <button class="kc-ctrl-btn" type="button" id="kc-menu-btn" aria-expanded="false" aria-controls="kc-nav-panel">
+          <span data-i18n="menuBtn">Menu</span> ▾
+        </button>
+      </div>
+
+      <nav class="kc-nav__panel" id="kc-nav-panel" aria-label="Comic Navigation" hidden>
+        <button class="kc-nav__link kc-nav__link--hub" type="button" id="nav-go-hub">
+          <span data-i18n="navComicHub">Series Hub &amp; Episodes</span>
+          <span class="kc-nav__idx">20 EP</span>
+        </button>
+        <button class="kc-nav__link" type="button" id="nav-open-passport">
+          <span>Collectible Spell Passport</span>
+          <span class="kc-nav__idx">SEALS</span>
+        </button>
+        <button class="kc-nav__link" type="button" id="nav-open-grimoire">
+          <span data-i18n="navGrimoire">11 Spells Grimoire</span>
+          <span class="kc-nav__idx">BONUS</span>
+        </button>
+        <div class="kc-nav__divider" aria-hidden="true"></div>
+        <a class="kc-nav__link" id="nav-link-storybook" href="./index.html">
+          <span data-i18n="navStorybook">Interactive Storybook ↗</span>
+          <span class="kc-nav__idx">SITE</span>
+        </a>
+        <a class="kc-nav__link" id="nav-link-hub" href="./hub.html">
+          <span data-i18n="navLearningHub">Learning Hub &amp; 12 Sanctuaries ↗</span>
+          <span class="kc-nav__idx">HUB</span>
+        </a>
+        <a class="kc-nav__link" id="nav-download-pdf" href="https://drive.google.com/file/d/1bxT5o4bu6-YPnuiRILRkUxM3-lLx1x7P/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="navPdf">Download Vol. 1 PDF ↗</span>
+          <span class="kc-nav__idx">6.7MB</span>
+        </a>
+      </nav>
+    </div>
+  </header>
 
   <!-- VIEW 1: WEBTOON SERIES HUB -->
   <main id="view-hub" class="comic-hub" aria-label="Hero Kai Comic Series Hub"></main>

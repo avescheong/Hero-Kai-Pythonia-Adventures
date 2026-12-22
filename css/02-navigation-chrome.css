@@ -1,212 +1,381 @@
 /* ============================================================================
  * 02-navigation-chrome.css
- * Hero Kai · Pythonia: Fixed Topbars, Language/Music Controls & Scrollmap Spine
- * ============================================================================
- * Covers:
- *   1. Fixed Top-Left Seal (.kc-seal)
- *   2. Fixed Top-Right Control Bar — Lang + Music + Chapters (.kc-topbar-right)
- *   3. Right-Edge Hanging Handscroll Spine (.kc-scrollmap)
+ * Hero Kai · Pythonia: Unified Quiet Header, Popover Audio & Scrollmap Spine
  * ============================================================================ */
 
-/* ---- Fixed Top-Left Seal ------------------------------------------------ */
-.kc-seal {
+/* ---- Unified Fixed Top Header ------------------------------------------- */
+.kc-header {
   position: fixed;
-  top: 12px;
-  left: 14px;
-  z-index: 80;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  height: 62px;
+  padding: 0 clamp(14px, 2.5vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: linear-gradient(180deg, rgba(6, 13, 10, 0.86) 0%, rgba(6, 13, 10, 0.52) 66%, transparent 100%);
+  border-bottom: 1px solid transparent;
+  transition: background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+              backdrop-filter 220ms ease;
+}
+
+.kc-header.is-scrolled {
+  background: rgba(8, 17, 13, 0.88);
+  border-bottom-color: rgba(140, 240, 189, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---- Brand Lockup (Borderless, Quiet) ----------------------------------- */
+.kc-seal {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 13px 6px 8px;
-  border-radius: 12px;
-  background: var(--kc-panel);
-  border: 1px solid var(--kc-border);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  min-width: 0;
+  flex-shrink: 0;
   color: var(--sc-ink);
   text-decoration: none;
+  transition: opacity 160ms ease;
 }
+.kc-seal:hover { opacity: 0.9; }
+
 .kc-seal__stamp {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   display: grid;
   place-items: center;
   flex: none;
   background: linear-gradient(145deg, #c24b3a, #8d241b);
-  border: 1px solid rgba(255, 224, 178, 0.52);
+  border: 1px solid rgba(255, 224, 178, 0.44);
   font-family: var(--sc-font-display);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   color: #fff6e6;
 }
-.kc-seal__meta { display: flex; flex-direction: column; line-height: 1.16; }
-.kc-seal__title {
-  font-family: var(--sc-font-display);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.kc-seal__sub {
-  font-family: var(--sc-font-mono);
-  font-size: 0.64rem;
-  color: var(--sc-ink-soft);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
 
-/* ---- Fixed Top-Right Control Bar (Lang + Music + Index) ----------------- */
-.kc-topbar-right {
-  position: fixed;
-  top: 12px;
-  right: 14px;
-  z-index: 86;
+.kc-seal__meta {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  line-height: 1.15;
+  min-width: 0;
 }
+
+.kc-seal__title {
+  font-family: var(--sc-font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 10px rgba(4, 10, 8, 0.78);
+}
+
+/* ---- Center 3-World Underline Navigation -------------------------------- */
+.kc-world-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 30px);
+  flex-shrink: 0;
+}
+
+.kc-world-link {
+  position: relative;
+  padding: 6px 2px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: rgba(244, 239, 228, 0.84);
+  text-decoration: none;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 10px rgba(4, 10, 8, 0.78);
+  transition: color 180ms ease;
+}
+
+.kc-world-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--kc-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kc-world-link:hover {
+  color: var(--sc-ink);
+}
+
+.kc-world-link.is-active {
+  color: var(--sc-ink);
+  font-weight: 600;
+}
+
+.kc-world-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ---- Right Utility Controls (Flex child inside .kc-header) -------------- */
+.kc-topbar-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
 .kc-controls-row {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
+
 .kc-ctrl-btn {
   appearance: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 5px;
+  padding: 6px 11px;
   border-radius: 999px;
-  background: var(--kc-panel);
+  background: rgba(11, 22, 18, 0.62);
   border: 1px solid var(--kc-border);
   color: var(--sc-ink);
-  font-family: var(--sc-font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  font-family: var(--sc-font-text);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
   transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
+
 .kc-ctrl-btn:hover {
-  border-color: var(--kc-gold);
+  border-color: var(--kc-border-warm);
+  background: rgba(17, 32, 26, 0.85);
 }
+
 .kc-ctrl-btn[data-active="true"] {
-  background: rgba(140, 240, 189, 0.16);
-  border-color: var(--sc-accent);
+  background: rgba(140, 240, 189, 0.12);
+  border-color: rgba(140, 240, 189, 0.4);
   color: var(--sc-accent);
 }
+
 .kc-lang-switch {
   display: inline-flex;
   padding: 2px;
   border-radius: 999px;
-  background: var(--kc-panel);
+  background: rgba(11, 22, 18, 0.62);
   border: 1px solid var(--kc-border);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  flex-shrink: 0;
 }
+
 .kc-lang-btn {
   appearance: none;
   border: 0;
   cursor: pointer;
-  padding: 5px 10px;
+  padding: 4px 8px;
   border-radius: 999px;
   background: transparent;
-  color: var(--sc-ink-soft);
-  font-family: var(--sc-font-mono);
-  font-size: 0.72rem;
+  color: rgba(191, 209, 199, 0.85);
+  font-family: var(--sc-font-text);
+  font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: background 160ms ease, color 160ms ease;
 }
+
+.kc-lang-btn:hover { color: var(--sc-ink); }
+
 .kc-lang-btn[aria-pressed="true"] {
   background: var(--kc-gold);
   color: #171005;
 }
-.kc-nav__panel {
-  width: min(285px, 86vw);
-  padding: 10px;
-  border-radius: 14px;
-  background: rgba(10, 20, 16, 0.97);
-  border: 1px solid var(--kc-border);
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
-  display: grid;
-  gap: 4px;
+
+/* ---- Compact Audio Pill + Popover --------------------------------------- */
+.kc-audio-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 }
+
+.kc-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(11, 22, 18, 0.62);
+  border: 1px solid var(--kc-border);
+  overflow: hidden;
+}
+
+.kc-audio-toggle {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 6px 8px 6px 11px;
+}
+
+.kc-audio-caret {
+  border: 0;
+  border-left: 1px solid var(--kc-border);
+  background: transparent;
+  border-radius: 0;
+  padding: 6px 8px;
+  color: var(--sc-ink-soft);
+  font-size: 0.72rem;
+}
+
+.kc-audio-caret:hover,
+.kc-audio-caret[aria-expanded="true"] {
+  color: var(--kc-gold);
+  background: rgba(255, 210, 133, 0.08);
+}
+
+.kc-audio-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 224px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(9, 19, 15, 0.96);
+  border: 1px solid var(--kc-border-warm);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(16px);
+  display: grid;
+  gap: 10px;
+  z-index: 95;
+}
+
+.kc-audio-popover[hidden] { display: none; }
+
+.kc-audio-popover__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kc-audio-popover__label {
+  font-size: 0.76rem;
+  color: var(--sc-ink-soft);
+  white-space: nowrap;
+}
+
+.kc-audio-track-btn {
+  border: 1px solid var(--kc-border);
+  background: rgba(20, 38, 30, 0.85);
+  color: var(--sc-ink);
+  padding: 4px 10px;
+}
+
+.kc-audio-track-btn:hover {
+  border-color: var(--kc-gold);
+  color: var(--kc-gold);
+}
+
+/* ---- Dropdown Chapters Menu Panel --------------------------------------- */
+.kc-nav__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(300px, calc(100vw - 24px));
+  max-height: calc(100svh - 82px);
+  overflow-y: auto;
+  padding: 10px;
+  border-radius: 16px;
+  background: rgba(9, 19, 15, 0.97);
+  border: 1px solid var(--kc-border-warm);
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(18px);
+  display: grid;
+  gap: 3px;
+  z-index: 96;
+}
+
 .kc-nav__panel[hidden] { display: none; }
+
+.kc-nav__divider {
+  height: 1px;
+  background: var(--kc-border);
+  margin: 5px 4px;
+}
+
 .kc-nav__link {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
   padding: 8px 10px;
-  border-radius: 9px;
+  border-radius: 10px;
   color: var(--sc-ink);
   text-decoration: none;
   font-size: 0.84rem;
-  transition: background 180ms ease;
+  transition: background 160ms ease, color 160ms ease;
 }
-.kc-nav__link:hover { background: rgba(140, 240, 189, 0.14); }
+
+.kc-nav__link:hover { background: rgba(140, 240, 189, 0.10); }
+
 .kc-nav__link--hub {
-  border: 1px solid rgba(255, 210, 133, 0.45);
-  background: linear-gradient(135deg, rgba(18, 49, 36, 0.92), rgba(34, 46, 22, 0.92));
+  background: rgba(255, 210, 133, 0.08);
+  border: 1px solid var(--kc-border-warm);
   color: var(--kc-gold);
-  font-weight: 700;
+  font-weight: 600;
 }
-.kc-nav__link--hub:hover { background: linear-gradient(135deg, rgba(24, 65, 48, 0.98), rgba(45, 58, 28, 0.98)); }
-.kc-hub-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, rgba(16, 52, 37, 0.96), rgba(32, 46, 23, 0.96));
-  border: 1px solid var(--kc-gold);
-  color: var(--kc-gold);
-  font-family: var(--sc-font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
-  transition: transform 160ms ease, filter 160ms ease;
+
+.kc-nav__link--hub:hover {
+  background: rgba(255, 210, 133, 0.15);
 }
-.kc-hub-pill:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
+
+.kc-nav__link--world {
+  color: var(--sc-accent);
+  font-weight: 500;
 }
+
 .kc-nav__idx {
   font-family: var(--sc-font-mono);
   font-size: 0.68rem;
-  color: var(--sc-accent);
+  color: var(--sc-ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---- Right-Edge Hanging Handscroll Spine -------------------------------- */
+/* ---- Right-Edge Hanging Handscroll Spine (Whisper Quiet) ---------------- */
 .kc-scrollmap {
   position: fixed;
-  right: 14px;
+  right: 12px;
   top: 52%;
   transform: translateY(-50%);
   z-index: 65;
   width: 68px;
-  height: min(60vh, 450px);
+  height: min(56vh, 420px);
   pointer-events: none;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   padding: 12px 0;
+  opacity: 0.58;
+  transition: opacity 240ms ease;
 }
+
+.kc-scrollmap:hover { opacity: 0.95; }
+
 .kc-scrollmap__rail {
   position: relative;
-  width: 2px;
+  width: 1.5px;
   height: 100%;
-  background: rgba(140, 240, 189, 0.18);
+  background: rgba(140, 240, 189, 0.16);
   border-radius: 999px;
 }
+
 .kc-scrollmap__svg {
   position: absolute;
   inset: 0;
@@ -215,21 +384,24 @@
   pointer-events: none;
   overflow: visible;
 }
+
 .kc-scrollmap__flora {
   position: absolute;
   left: 10px;
   top: calc(var(--kc-scroll, 0) * 100%);
   transform: translate(-50%, -50%);
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   pointer-events: none;
-  filter: drop-shadow(0 0 8px rgba(140, 240, 189, 0.55));
+  filter: drop-shadow(0 0 6px rgba(140, 240, 189, 0.45));
 }
+
 .kc-scrollmap__nodes {
   position: absolute;
   inset: 0;
   pointer-events: auto;
 }
+
 .kc-scrollmap__node {
   position: absolute;
   right: 6px;
@@ -242,33 +414,38 @@
   padding: 4px;
   cursor: pointer;
   color: var(--sc-ink-soft);
-  font-family: var(--sc-font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.05em;
+  font-size: 0.7rem;
 }
+
 .kc-scrollmap__dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
   background: #1a2d25;
-  border: 1.5px solid rgba(140, 240, 189, 0.5);
+  border: 1px solid rgba(140, 240, 189, 0.45);
   transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
 }
+
 .kc-scrollmap__node[data-active="true"] .kc-scrollmap__dot {
   background: var(--kc-gold);
   border-color: #fff3da;
-  transform: scale(1.3);
+  transform: scale(1.25);
 }
+
 .kc-scrollmap__label {
   opacity: 0;
-  background: rgba(9, 18, 14, 0.94);
+  background: rgba(7, 16, 12, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.48);
   padding: 2px 7px;
-  border-radius: 5px;
+  border-radius: 6px;
   border: 1px solid var(--kc-border);
   color: var(--sc-ink);
   white-space: nowrap;
   transition: opacity 160ms ease;
   pointer-events: none;
 }
+
 .kc-scrollmap__node:hover .kc-scrollmap__label,
 .kc-scrollmap__node[data-active="true"] .kc-scrollmap__label { opacity: 1; }

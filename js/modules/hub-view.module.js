@@ -60,7 +60,7 @@
           <div class="ep-card__spell">${ep.spellCode}</div>
           <div class="ep-card__foot">
             <span>♥ ${likes}</span>
-            <span>${isSealed ? '🏅 Seal Earned' : `800×${epHeight.toLocaleString()}px`}</span>
+            <span>${isSealed ? '🏅 Seal Earned' : `Vol. ${ep.volume || 1} · Spell Portal`}</span>
           </div>
         </div>
       </button>
@@ -194,10 +194,6 @@
             <span class="hub-cover-badge">VOL. 1 &amp; 2 · COMPLETE</span>
           </div>
           <div class="hub-meta">
-            <nav class="hub-sitelinks" aria-label="Pythonia sites">
-              <a class="hub-sitelink" href="./index.html">✨ ${lang === 'zh-Hant' ? '互動故事書' : lang === 'en' ? 'Storybook' : 'Storybook · 故事書'}</a>
-              <a class="hub-sitelink" href="./hub.html">🏰 ${lang === 'zh-Hant' ? '學習中心' : lang === 'en' ? 'Learning Hub' : 'Learning Hub · 學習中心'}</a>
-            </nav>
             <h1 class="hub-title">${heroTitle}</h1>
             <p class="hub-subtitle">${heroSub}</p>
             <p class="hub-synopsis">${synopsis}</p>
@@ -208,14 +204,9 @@
             </div>
             <div class="hub-cta-row">
               <button type="button" class="btn-webtoon-primary" id="hub-start-btn">${ctaText}</button>
-              <button type="button" class="btn-webtoon-secondary" id="hub-vol2-btn">🐉 Read Vol. 2 (EP 13)</button>
-              <button type="button" class="btn-webtoon-secondary" id="hub-grimoire-btn">📜 11 Spells Grimoire</button>
-              <a class="btn-webtoon-secondary" href="${m.masterPdfUrl}" target="_blank" rel="noopener noreferrer">📥 Vol. 1 PDF</a>
-            </div>
-            <div class="hub-tags hub-tags--bottom">
-              <span class="hub-tag">✨ WEBTOON VERTICAL SCROLL</span>
-              <span class="hub-tag hub-tag--gold">EN + 繁體中文 BILINGUAL</span>
-              <span class="hub-tag">🐍 20 LIVE SPELL PORTALS</span>
+              <button type="button" class="btn-webtoon-ghost" id="hub-vol2-btn">Read Vol. 2 (EP 13)</button>
+              <button type="button" class="hub-cta-sublink" id="hub-grimoire-btn" style="background:none;border:0;cursor:pointer;">11 Spells Grimoire</button>
+              <a class="hub-cta-sublink" href="${m.masterPdfUrl}" target="_blank" rel="noopener noreferrer">Vol. 1 PDF ↗</a>
             </div>
           </div>
         </div>
@@ -233,12 +224,14 @@
         <div class="section-bar">
           <h2>${lang === 'zh-Hant' ? '全部章節 (EP00–EP19)' : 'Episodes · Vol. 1 & Vol. 2 (EP00–EP19)'}</h2>
           <div class="filter-controls">
-            <input class="search-input" id="hub-search-input" type="search" value="${state.searchQuery || ''}" placeholder="Search chapter or Python spell..." aria-label="Search episodes" />
-            <button type="button" class="filter-pill" data-vol-filter="all" aria-pressed="${volFilter === 'all'}">All (${totalEps})</button>
-            <button type="button" class="filter-pill" data-vol-filter="1" aria-pressed="${volFilter === '1'}">Vol. 1 (${v1Count})</button>
-            <button type="button" class="filter-pill" data-vol-filter="2" aria-pressed="${volFilter === '2'}">Vol. 2 (${v2Count})</button>
-            <button type="button" class="filter-pill" data-filter="unread" aria-pressed="${state.filterMode === 'unread'}">Unread</button>
-            <button type="button" class="filter-pill" data-filter="read" aria-pressed="${state.filterMode === 'read'}">Read</button>
+            <input class="search-input" id="hub-search-input" type="search" value="${state.searchQuery || ''}" placeholder="Search chapter or spell..." aria-label="Search episodes" />
+            <div class="filter-seg-group" role="group" aria-label="Filter episodes">
+              <button type="button" class="filter-pill" data-vol-filter="all" aria-pressed="${volFilter === 'all'}">All (${totalEps})</button>
+              <button type="button" class="filter-pill" data-vol-filter="1" aria-pressed="${volFilter === '1'}">Vol. 1 (${v1Count})</button>
+              <button type="button" class="filter-pill" data-vol-filter="2" aria-pressed="${volFilter === '2'}">Vol. 2 (${v2Count})</button>
+              <button type="button" class="filter-pill" data-filter="unread" aria-pressed="${state.filterMode === 'unread'}">Unread</button>
+              <button type="button" class="filter-pill" data-filter="read" aria-pressed="${state.filterMode === 'read'}">Read</button>
+            </div>
           </div>
         </div>
 
@@ -308,7 +301,7 @@
     root.querySelectorAll('[data-vol-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const vol = btn.getAttribute('data-vol-filter');
-        ctx.store.setState({ volumeFilter: vol });
+        ctx.store.setState(vol === 'all' ? { volumeFilter: 'all', filterMode: 'all' } : { volumeFilter: vol });
         renderEpisodeGrid(ctx);
         ctx.bus.emit('hyperframe:volume', { volume: vol });
       });

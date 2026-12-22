@@ -104,20 +104,35 @@
 
       const comfortBtn = document.getElementById('hud-btn-comfort');
       const pop = document.getElementById('comfort-popover');
+      const setComfortOpen = (open) => {
+        if (!pop || !comfortBtn) return;
+        pop.hidden = !open;
+        comfortBtn.classList.toggle('hud-btn--active', open);
+        comfortBtn.setAttribute('aria-expanded', String(open));
+      };
       if (comfortBtn && pop) {
-        comfortBtn.addEventListener('click', () => {
-          pop.hidden = !pop.hidden;
-          comfortBtn.classList.toggle('hud-btn--active', !pop.hidden);
+        comfortBtn.setAttribute('aria-expanded', 'false');
+        comfortBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setComfortOpen(pop.hidden);
+        });
+        pop.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('click', (e) => {
+          if (!pop.hidden && !pop.contains(e.target) && e.target !== comfortBtn) {
+            setComfortOpen(false);
+          }
         });
       }
 
       const shortcutsBtn = document.getElementById('comfort-shortcuts-btn');
       if (shortcutsBtn) {
         shortcutsBtn.addEventListener('click', () => {
-          if (pop) pop.hidden = true;
+          setComfortOpen(false);
           ctx.bus.emit('modal:open-shortcuts');
         });
       }
+
+      ctx.bus.on('comfort:close', () => setComfortOpen(false));
 
       document.querySelectorAll('[data-theme-opt]').forEach((b) => {
         b.addEventListener('click', () => {

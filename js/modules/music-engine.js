@@ -251,15 +251,15 @@
             musicBtn.setAttribute("data-active", String(userEnabled && isRunning));
             musicBtn.setAttribute("aria-pressed", String(userEnabled));
             if (!userEnabled) {
-              musicLabel.textContent = t.musicOff;
+              musicLabel.textContent = t.musicShortOff || t.musicOff;
             } else if (isRunning) {
-              musicLabel.textContent = t.musicPlaying;
+              musicLabel.textContent = t.musicShortPlaying || t.musicPlaying;
             } else {
-              musicLabel.textContent = t.musicReady;
+              musicLabel.textContent = t.musicShortReady || t.musicReady;
             }
           }
           if (trackBtn) {
-            trackBtn.textContent = musicMode === "mp3" ? "🌿 MP3" : "✨ Harp";
+            trackBtn.textContent = musicMode === "mp3" ? "MP3" : "Harp";
           }
         };
 

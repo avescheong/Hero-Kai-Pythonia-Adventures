@@ -22,6 +22,43 @@
       const districtGrid = document.getElementById("kc-district-grid");
       const chapterList = document.getElementById("kc-chapter-list");
       const filterBtns = [...document.querySelectorAll("#kc-value-filters .kc-pill")];
+      const filterBar = document.getElementById("kc-value-filters");
+      const codexTabs = [...document.querySelectorAll("[data-codex-tab]")];
+      const codexPanels = [...document.querySelectorAll("[data-codex-panel]")];
+      let activeCodexTab = "cast";
+
+      const syncAllFilterLabel = () => {
+        const allBtn = document.querySelector('#kc-value-filters [data-value="all"]');
+        if (!allBtn) return;
+        const isZh = state.lang === "zh-Hant";
+        if (activeCodexTab === "realms") {
+          allBtn.textContent = isZh ? "全部地區 (12)" : "All Realms (12)";
+        } else if (activeCodexTab === "spells") {
+          allBtn.textContent = isZh ? "全部魔法 (13)" : "All Spells (13)";
+        } else {
+          allBtn.textContent = isZh ? "全部價值" : "All Values";
+        }
+      };
+
+      const setCodexTab = (tabId) => {
+        activeCodexTab = ["cast", "realms", "spells"].includes(tabId) ? tabId : "cast";
+        codexTabs.forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.getAttribute("data-codex-tab") === activeCodexTab));
+        });
+        codexPanels.forEach((panel) => {
+          panel.hidden = panel.getAttribute("data-codex-panel") !== activeCodexTab;
+        });
+        if (filterBar) {
+          filterBar.hidden = activeCodexTab === "cast";
+        }
+        syncAllFilterLabel();
+      };
+
+      codexTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setCodexTab(btn.getAttribute("data-codex-tab"));
+        });
+      });
 
       const CAST_SHOWCASE = {
         "hero-kai": { img: "assets/scenes/01_PRO_S01.webp", pos: "62% 28%", partIdx: 0 },
@@ -146,6 +183,7 @@
       const renderSanctuary = () => {
         if (!state.worldData) return;
         const isZh = state.lang === "zh-Hant";
+        syncAllFilterLabel();
 
         if (castGrid && Array.isArray(state.worldData.cast)) {
           castGrid.innerHTML = state.worldData.cast.map((c) => {
@@ -198,10 +236,10 @@
             return `
               <button class="kc-district-card" type="button" data-realm-id="${d.id}">
                 <div class="kc-district-card__thumb">
-                  <span class="kc-district-card__zone">${d.zone}</span>
-                  <img src="${thumb}" alt="${dName}" loading="lazy" />
+                  <img src="${thumb}" alt="${dName}" loading="eager" />
                 </div>
                 <div class="kc-district-card__body">
+                  <span class="kc-district-card__zone-line">${d.zone}</span>
                   <h4>${dName}</h4>
                   <div class="kc-district-card__concept">${dConcept}</div>
                   <p>${dEco}</p>
@@ -264,6 +302,7 @@
 
 
       this.render = renderSanctuary;
+      this.setCodexTab = setCodexTab;
       this.openRealmModal = openRealmModal;
       this.closeRealmModal = closeRealmModal;
     },

@@ -83,6 +83,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
     ctx.bus.emit('view:hub');
     ctx.bus.emit('autoscroll:stop');
+    ctx.bus.emit('comfort:close');
   }
 
   function renderDrawer(ctx) {
@@ -253,7 +254,7 @@
           ? `${ep.title_zh} — 第 ${idx + 1} 段`
           : `${ep.title_en} — Panel Strip ${idx + 1}`;
         img.decoding = 'async';
-        if (idx > 1) img.loading = 'lazy';
+        if (idx > 2) img.loading = 'lazy';
         if (preserveRatio !== null && preserveRatio > 0 && idx < 3) {
           img.addEventListener('load', restoreScroll, { once: true });
         }
@@ -322,6 +323,7 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
     ctx.bus.emit('episode:opened', { episode: ep });
+    ctx.bus.emit('comfort:close');
     if (!options.silent) ctx.bus.emit('audio:chime', 'tap');
   }
 
@@ -417,8 +419,7 @@
         const hidden = !ctx.store.getState().hudHidden;
         ctx.store.setState({ hudHidden: hidden });
         document.body.classList.toggle('hud-hidden', hidden);
-        const pop = document.getElementById('comfort-popover');
-        if (hidden && pop) pop.hidden = true;
+        if (hidden) ctx.bus.emit('comfort:close');
       });
 
       let scrollTimer = null;
@@ -452,7 +453,7 @@
         if (e.key === 'Escape') {
           closeDrawer();
           document.getElementById('comic-modal-backdrop').hidden = true;
-          document.getElementById('comfort-popover').hidden = true;
+          ctx.bus.emit('comfort:close');
           return;
         }
         if (e.key === '?') {

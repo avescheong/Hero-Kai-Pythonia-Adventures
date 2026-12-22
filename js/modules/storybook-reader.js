@@ -57,6 +57,9 @@
         const part = state.worldData && state.worldData.storyParts && state.worldData.storyParts[pIdx];
         const sc = part && part.scenes && part.scenes[sIdx];
         if (!lbEl || !lbImg || !sc) return;
+        const totalParts = (state.worldData && state.worldData.storyParts && state.worldData.storyParts.length) || 13;
+        const totalPages = totalParts * 4;
+        const globalIdx = pIdx * 4 + sIdx;
         state.activePartIdx = pIdx;
         state.activeSceneIdx = sIdx;
         lbImg.src = (isPortraitPhone() && sc.imageMobile) ? sc.imageMobile : sc.image;
@@ -66,7 +69,18 @@
             ? `第 ${sc.pageNumber} 頁 / 共 52 頁 · ${sc.titleZh}`
             : `Page ${sc.pageNumber} of 52 · ${sc.titleEn}`;
         }
+        lbEl.dataset.mode = "story";
+        if (lbPrev) lbPrev.disabled = globalIdx <= 0;
+        if (lbNext) lbNext.disabled = globalIdx >= totalPages - 1;
         lbEl.hidden = false;
+        document.body.style.overflow = "hidden";
+      };
+
+      const closeLightbox = () => {
+        if (!lbEl) return;
+        lbEl.hidden = true;
+        lbEl.dataset.mode = "";
+        document.body.style.overflow = "";
       };
 
       const stepGlobalScene = (delta) => {
@@ -127,8 +141,6 @@
             <div class="kc-spell-interactive">
               ${sp.interactiveInput ? `<input class="kc-spell-input" type="text" maxlength="20" value="String" placeholder="${placeholder}" aria-label="${placeholder}" />` : ""}
               <button class="kc-spell-cast-btn" type="button" data-cast-spell="${part.id}">${spellBtn}</button>
-              <a class="kc-chapter-link" href="${chapHref}">${isZh ? "精簡版章節 ↗" : "Beginner Page ↗"}</a>
-              <a class="kc-chapter-link" style="color:#8cf0bd;border-color:rgba(140,240,189,0.4);" href="${advHref}">${isZh ? "完整進階版 ↗" : "Advance Full ↗"}</a>
               ${comicBtnHTML}
               ${sanctBtnHTML}
             </div>
@@ -140,16 +152,14 @@
           return `
             <article class="kc-story-card" style="grid-template-columns:minmax(0,1fr);" data-part-id="${part.id}">
               <div class="kc-story-card__text">
-                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
-                  <div class="kc-story-card__badges">
-                    <span class="kc-badge kc-badge--warm">${part.partNumber} / 13 &middot; ${part.zone}</span>
-                    <span class="kc-badge">${part.code}</span>
-                    <span class="kc-badge">${valLabel}</span>
-                  </div>
-                  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-                    <a class="kc-btn-primary" href="${chapHref}">${isZh ? `🌱 第 ${part.partNumber} 章・精簡入門 →` : `🌱 Ch ${part.partNumber} Beginner →`}</a>
-                    <a class="kc-btn-advance" href="${advHref}">${isZh ? `📚 第 ${part.partNumber} 章・完整進階 →` : `📚 Ch ${part.partNumber} Advance (Full) →`}</a>
-                  </div>
+                <div class="kc-story-meta-line" style="margin-bottom:10px;">
+                  <strong>${part.partNumber} / 13</strong>
+                  <span class="kc-story-meta-sep">·</span>
+                  <span>${part.zone}</span>
+                  <span class="kc-story-meta-sep">·</span>
+                  <span>${part.code}</span>
+                  <span class="kc-story-meta-sep">·</span>
+                  <span>${valLabel}</span>
                 </div>
                 <h3>${title}</h3>
                 <p class="kc-story-card__subtitle">${subtitle}</p>
@@ -159,9 +169,9 @@
                     <div class="kc-spread-scene">
                       <div class="kc-spread-scene__media" data-zoom-scene="${pIdx}:${idx}">
                         ${renderResponsiveSceneImg(sc.image, sc.imageMobile, sc.titleEn)}
-                        <span class="kc-scene-page-pill">Page ${sc.pageNumber} / 52 &middot; ${sc.sceneId}</span>
                       </div>
                       <div class="kc-spread-scene__body">
+                        <span class="kc-story-meta-line">Page ${sc.pageNumber} / 52</span>
                         <h4>${pickTxt(sc.titleEn, sc.titleZh)}</h4>
                         <p>${isDual ? `${sc.narrationEn}<br><span style="color:#ffd285;">${sc.narrationZh}</span>` : (isZh ? sc.narrationZh : sc.narrationEn)}</p>
                         ${(sc.dialogueEn || sc.dialogueZh) ? `<div class="kc-dialogue" style="margin:2px 0;">${pickTxt(sc.dialogueEn, sc.dialogueZh)}</div>` : ""}
@@ -212,29 +222,23 @@
             <div class="kc-story-card__visual">
               <div class="kc-story-card__imgwrap" data-zoom-scene="${pIdx}:${sIdx}" title="Click to zoom illustration">
                 ${renderResponsiveSceneImg(displayImg, displayImgMobile, displayAlt)}
-                ${activeScene ? `<span class="kc-scene-page-pill">Page ${activeScene.pageNumber} / 52 &middot; ${activeScene.sceneId}</span>` : ""}
-                <span class="kc-zoom-pill">${isZh ? "🔍 放大插畫" : "🔍 Zoom"}</span>
+                <span class="kc-zoom-pill">${isZh ? "放大插畫" : "View full size"}</span>
               </div>
               ${thumbsHTML}
-              <div class="kc-story-card__badges">
-                <span class="kc-badge kc-badge--warm">${part.partNumber} / 13 &middot; ${part.zone}</span>
-                <span class="kc-badge">${part.code}</span>
-                <span class="kc-badge">${valLabel}</span>
+              <div class="kc-story-meta-line">
+                ${activeScene ? `<strong>Page ${activeScene.pageNumber} / 52</strong><span class="kc-story-meta-sep">·</span>` : ""}
+                <span>${part.partNumber} / 13</span>
+                <span class="kc-story-meta-sep">·</span>
+                <span>${part.zone}</span>
+                <span class="kc-story-meta-sep">·</span>
+                <span>${valLabel}</span>
               </div>
               <div class="kc-cast-mini-row">${castChips}</div>
             </div>
 
             <div class="kc-story-card__text">
-              <div style="margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                <a class="kc-btn-primary" href="${chapHref}">
-                  ${isZh ? `🌱 第 ${part.partNumber} 章・精簡入門故事 →` : `🌱 Ch ${part.partNumber} Beginner (Full-Screen) →`}
-                </a>
-                <a class="kc-btn-advance" href="${advHref}">
-                  ${isZh ? `📚 第 ${part.partNumber} 章・完整進階故事 →` : `📚 Ch ${part.partNumber} Advance (Full Story) →`}
-                </a>
-              </div>
               <h3>${activeScene ? pickTxt(activeScene.titleEn, activeScene.titleZh) : title}</h3>
-              <p class="kc-story-card__subtitle">${title} &middot; ${subtitle}</p>
+              <p class="kc-story-card__subtitle">${title} · ${subtitle}</p>
               ${sceneBodyHTML}
               ${spellBlockHTML}
             </div>
@@ -324,14 +328,14 @@
         if (openChapLink && activePart) {
           openChapLink.href = activePart.chapterUrl || `chapters/chapter-${String(activePart.partNumber).padStart(2, "0")}.html`;
           openChapLink.textContent = state.lang === "zh-Hant"
-            ? `🌱 開啟第 ${activePart.partNumber} 章（精簡入門）↗`
-            : `🌱 Open Ch ${activePart.partNumber} (Beginner) ↗`;
+            ? `開啟第 ${activePart.partNumber} 章（精簡入門）↗`
+            : `Open Ch. ${activePart.partNumber} Beginner ↗`;
         }
         if (openAdvLink && activePart) {
           openAdvLink.href = activePart.chapterAdvanceUrl || `chapters/chapter-${String(activePart.partNumber).padStart(2, "0")}-advance.html`;
           openAdvLink.textContent = state.lang === "zh-Hant"
-            ? `📚 開啟第 ${activePart.partNumber} 章（完整進階）↗`
-            : `📚 Open Ch ${activePart.partNumber} (Advance Full) ↗`;
+            ? `開啟第 ${activePart.partNumber} 章（完整進階）↗`
+            : `Open Ch. ${activePart.partNumber} Advance ↗`;
         }
 
         const globalPage = state.activePartIdx * 4 + state.activeSceneIdx + 1;
@@ -417,8 +421,8 @@
       }
 
       /* Lightbox listeners & arrow-key scene turning */
-      if (lbClose) lbClose.addEventListener("click", () => { lbEl.hidden = true; });
-      if (lbEl) lbEl.addEventListener("click", (e) => { if (e.target === lbEl) lbEl.hidden = true; });
+      if (lbClose) lbClose.addEventListener("click", closeLightbox);
+      if (lbEl) lbEl.addEventListener("click", (e) => { if (e.target === lbEl) closeLightbox(); });
       if (lbPrev) lbPrev.addEventListener("click", () => {
         if (stepGlobalScene(-1)) {
           openLightbox(state.activePartIdx, state.activeSceneIdx);
@@ -432,8 +436,8 @@
         }
       });
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && lbEl && !lbEl.hidden) lbEl.hidden = true;
-        if (lbEl && !lbEl.hidden) {
+        if (e.key === "Escape" && lbEl && !lbEl.hidden) closeLightbox();
+        if (lbEl && !lbEl.hidden && lbEl.dataset.mode !== "certificate") {
           if (e.key === "ArrowRight" && stepGlobalScene(1)) { openLightbox(state.activePartIdx, state.activeSceneIdx); renderStoryReader(); }
           if (e.key === "ArrowLeft" && stepGlobalScene(-1)) { openLightbox(state.activePartIdx, state.activeSceneIdx); renderStoryReader(); }
         }

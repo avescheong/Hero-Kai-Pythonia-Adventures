@@ -8,9 +8,9 @@
 
 :root {
   --sc-canvas: #0b1612;
-  --sc-surface: #12211b;
+  --sc-surface: #11201a;
   --sc-ink: #f4efe4;
-  --sc-ink-soft: #c0d3c8;
+  --sc-ink-soft: #bfd1c7;
   --sc-accent: #8cf0bd;
   --sc-accent-ink: #07120e;
   --sc-font-display: "Palatino Linotype", "Book Antiqua", "Noto Serif TC", Georgia, serif;
@@ -19,9 +19,10 @@
   --kc-gold: #ffd285;
   --kc-cyan: #79d8e6;
   --kc-crimson: #c24b3a;
-  --kc-panel: rgba(11, 22, 18, 0.92);
-  --kc-border: rgba(140, 240, 189, 0.25);
-  --kc-border-warm: rgba(255, 210, 133, 0.30);
+  --kc-panel: rgba(9, 19, 15, 0.84);
+  --kc-surface-glass: rgba(10, 20, 16, 0.78);
+  --kc-border: rgba(140, 240, 189, 0.16);
+  --kc-border-warm: rgba(255, 210, 133, 0.22);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -31,16 +32,30 @@ body {
   background: var(--sc-canvas);
   color: var(--sc-ink);
   font-family: var(--sc-font-text);
-  line-height: 1.6;
+  line-height: 1.62;
   overflow-x: clip;
 }
 
 a { color: inherit; }
 
+.sc-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.kc-tnum { font-variant-numeric: tabular-nums; }
+
 .sc-scrim--lead {
   background: linear-gradient(to top right,
-    color-mix(in oklab, var(--sc-canvas) 97%, transparent) 0%,
-    color-mix(in oklab, var(--sc-canvas) 88%, transparent) 40%,
-    color-mix(in oklab, var(--sc-canvas) 62%, transparent) 64%,
-    transparent 88%);
+    color-mix(in oklab, var(--sc-canvas) 95%, transparent) 0%,
+    color-mix(in oklab, var(--sc-canvas) 82%, transparent) 34%,
+    color-mix(in oklab, var(--sc-canvas) 44%, transparent) 56%,
+    transparent 80%);
 }

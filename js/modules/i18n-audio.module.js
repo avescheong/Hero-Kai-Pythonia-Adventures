@@ -7,17 +7,20 @@
 
   const DICT = {
     en: {
-      sealTitle: 'Hero Kai Webtoon',
+      sealTitle: 'Hero Kai · Pythonia',
       sealSub: 'Vol. 1 & 2 · 20 Episodes',
-      backToSite: '🏰 Pythonia Site',
-      soundOn: 'Music: ON',
-      soundOff: 'Music: OFF',
+      worldStorybook: 'Storybook',
+      worldComic: 'Webtoon Comic',
+      worldHub: 'Learning Hub',
+      backToSite: 'Storybook',
+      soundOn: 'Music',
+      soundOff: 'Muted',
       menuBtn: 'Menu',
-      navComicHub: '📖 Series Hub & Episodes',
-      navGrimoire: '📜 11 Spells Grimoire',
-      navStorybook: '✨ Interactive Storybook ↗',
-      navLearningHub: '🏰 Learning Hub & 12 Sanctuaries ↗',
-      navPdf: '📥 Download Vol. 1 PDF ↗',
+      navComicHub: 'Series Hub & Episodes',
+      navGrimoire: '11 Spells Grimoire',
+      navStorybook: 'Interactive Storybook ↗',
+      navLearningHub: 'Learning Hub & 12 Sanctuaries ↗',
+      navPdf: 'Download Vol. 1 PDF ↗',
       hubShort: 'Hub',
       nextShort: 'Next',
       themeLabel: 'Backdrop',
@@ -26,17 +29,20 @@
       drawerTitle: 'Vol. 1 & 2 · 20 Episodes'
     },
     'zh-Hant': {
-      sealTitle: '英雄凱條漫',
+      sealTitle: '小英雄凱 · 蟒蛇王國',
       sealSub: '第一、二卷 · 20 話',
-      backToSite: '🏰 派森尼亞主站',
-      soundOn: '音樂：開',
-      soundOff: '音樂：關',
+      worldStorybook: '互動故事書',
+      worldComic: '全彩條漫',
+      worldHub: '學習中心',
+      backToSite: '互動故事書',
+      soundOn: '音樂',
+      soundOff: '靜音',
       menuBtn: '選單',
-      navComicHub: '📖 條漫首頁與章節',
-      navGrimoire: '📜 十一咒語寶典',
-      navStorybook: '✨ 互動故事書 ↗',
-      navLearningHub: '🏰 學習中心與十二聖殿 ↗',
-      navPdf: '📥 下載第一卷完整版 PDF ↗',
+      navComicHub: '條漫首頁與章節',
+      navGrimoire: '十一咒語寶典',
+      navStorybook: '互動故事書 ↗',
+      navLearningHub: '學習中心與十二聖殿 ↗',
+      navPdf: '下載第一卷完整版 PDF ↗',
       hubShort: '目錄',
       nextShort: '下一話',
       themeLabel: '背景色',
@@ -45,17 +51,20 @@
       drawerTitle: '第一、二卷 · 全部 20 話'
     },
     dual: {
-      sealTitle: 'Hero Kai Webtoon · 條漫',
+      sealTitle: 'Hero Kai · Pythonia',
       sealSub: 'Vol. 1 & 2 · 20 Episodes',
-      backToSite: '🏰 Pythonia Site',
-      soundOn: 'Music: ON',
-      soundOff: 'Music: OFF',
+      worldStorybook: 'Storybook',
+      worldComic: 'Webtoon Comic',
+      worldHub: 'Learning Hub',
+      backToSite: 'Storybook',
+      soundOn: 'Music',
+      soundOff: 'Muted',
       menuBtn: 'Menu',
-      navComicHub: '📖 Series Hub · 章節目錄',
-      navGrimoire: '📜 11 Spells Grimoire · 咒語寶典',
-      navStorybook: '✨ Interactive Storybook ↗',
-      navLearningHub: '🏰 Learning Hub · 學習中心 ↗',
-      navPdf: '📥 Vol. 1 Master PDF ↗',
+      navComicHub: 'Series Hub · 章節目錄',
+      navGrimoire: '11 Spells Grimoire · 咒語寶典',
+      navStorybook: 'Interactive Storybook ↗',
+      navLearningHub: 'Learning Hub · 學習中心 ↗',
+      navPdf: 'Vol. 1 Master PDF ↗',
       hubShort: 'Hub',
       nextShort: 'Next',
       themeLabel: 'Backdrop',
@@ -199,6 +208,13 @@
       }
 
       ctx.bus.on('audio:chime', (type) => playChime(type));
+
+      const headerEl = document.getElementById('kc-header');
+      if (headerEl) {
+        const syncHdr = () => headerEl.classList.toggle('is-scrolled', global.scrollY > 32);
+        global.addEventListener('scroll', syncHdr, { passive: true });
+        syncHdr();
+      }
     }
   });
 })(window);

@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="css/05-codex-modals.css" />
   <link rel="stylesheet" href="css/06-responsive.css" />
   <link rel="stylesheet" href="css/08-intro-briefing.css" />
+  <link rel="stylesheet" href="css/09-parallax-stages.css" />
 </head>
 <body>
   <audio id="kc-bgm-audio" src="assets/audio/peaceful.mp3" loop preload="auto"></audio>
@@ -23,48 +24,69 @@
   <div data-sc-progress aria-hidden="true"></div>
   <div class="sc-grain" aria-hidden="true"></div>
 
-  <a class="kc-seal" href="#act-arrival" aria-label="Return to prologue">
-    <span class="kc-seal__stamp" aria-hidden="true">11</span>
-    <span class="kc-seal__meta">
-      <span class="kc-seal__title" data-i18n="sealTitle">Hero Kai Storybook</span>
-      <span class="kc-seal__sub" data-i18n="sealSub">Pythonia · 52 Scenes</span>
-    </span>
-  </a>
+  <header class="kc-header" id="kc-header">
+    <a class="kc-seal" href="#act-arrival" aria-label="Return to prologue">
+      <span class="kc-seal__stamp" aria-hidden="true">11</span>
+      <span class="kc-seal__meta">
+        <span class="kc-seal__title" data-i18n="sealTitle">Hero Kai · Pythonia</span>
+      </span>
+    </a>
 
-  <div class="kc-topbar-right">
-    <div class="kc-controls-row">
-      <a class="kc-hub-pill" id="kc-hub-topbar-link" href="hub.html" data-i18n="hubBtn">🏰 Learning Hub</a>
-      <div class="kc-lang-switch" role="group" aria-label="Language selection">
-        <button class="kc-lang-btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
-        <button class="kc-lang-btn" type="button" data-lang-btn="zh-Hant" aria-pressed="false">繁體中文</button>
-        <button class="kc-lang-btn" type="button" data-lang-btn="dual" aria-pressed="false">雙語</button>
-      </div>
-      <div class="kc-lang-switch" style="gap:4px;padding:3px 8px;align-items:center;" role="group" aria-label="Soothing music controls">
-        <button class="kc-ctrl-btn" type="button" id="kc-music-btn" data-active="true" aria-pressed="true" style="border:0;box-shadow:none;padding:4px 8px;">
-          <span aria-hidden="true">♪</span>
-          <span id="kc-music-label" data-i18n="musicReady">Music: Auto</span>
-        </button>
-        <button class="kc-lang-btn" type="button" id="kc-music-track-btn" title="Switch Peaceful MP3 / Crystal Harp">🌿 MP3</button>
-        <input class="kc-music-vol" id="kc-music-vol" type="range" min="0" max="100" value="35" aria-label="Music volume" />
-      </div>
-      <button class="kc-ctrl-btn" type="button" data-kc-nav-btn aria-expanded="false" aria-controls="kc-nav-panel" data-i18n="navToggle">
-        Chapters
-      </button>
-    </div>
-    <nav class="kc-nav__panel" id="kc-nav-panel" aria-label="Story chapters" hidden>
-      <a class="kc-nav__link kc-nav__link--hub" href="hub.html"><span data-i18n="navHub">🏰 Learning Hub &amp; 12 Sanctuaries</span><span class="kc-nav__idx">HUB</span></a>
-      <a class="kc-nav__link kc-nav__link--hub" href="comic.html"><span data-i18n="navComic">📖 Webtoon Comic (Vol. 1 &amp; 2 · 20 Ep)</span><span class="kc-nav__idx">COMIC</span></a>
-      <a class="kc-nav__link" href="#act-arrival"><span data-i18n="navAct1">Act I · The Emerald Glitch</span><span class="kc-nav__idx">01</span></a>
-      <a class="kc-nav__link" href="#act-briefing"><span data-i18n="navBriefing">&#9654; Watch Story Trailer (2:36)</span><span class="kc-nav__idx">VIDEO</span></a>
-      <a class="kc-nav__link" href="#act-rail"><span data-i18n="navAct2">Act II · Realms Trail</span><span class="kc-nav__idx">02</span></a>
-      <a class="kc-nav__link" href="#story-reader"><span data-i18n="navReader">52-Scene Storybook Reader</span><span class="kc-nav__idx">52</span></a>
-      <a class="kc-nav__link" href="chapters/chapter-01.html"><span data-i18n="navChapters">Beginner Chapters (1–13) ↗</span><span class="kc-nav__idx">🌱</span></a>
-      <a class="kc-nav__link" href="chapters/chapter-01-advance.html"><span data-i18n="navChaptersAdv">Complete Advance Story (1–13) ↗</span><span class="kc-nav__idx">📚</span></a>
-      <a class="kc-nav__link" href="#kc-curriculum-sanctuary"><span data-i18n="navCodex">Cast &amp; 11 Spells Codex</span><span class="kc-nav__idx">03</span></a>
-      <a class="kc-nav__link" href="#act-canopy"><span data-i18n="navAct4">Act IV · Citadel Awakening</span><span class="kc-nav__idx">04</span></a>
-      <a class="kc-nav__link" href="#act-finale"><span data-i18n="navAct5">Act V · Spellkeeper Seal</span><span class="kc-nav__idx">05</span></a>
+    <nav class="kc-world-nav" aria-label="Pythonia worlds">
+      <a class="kc-world-link is-active" href="#act-arrival" aria-current="page" data-i18n="worldStorybook">Storybook</a>
+      <a class="kc-world-link" href="comic.html" data-i18n="worldComic">Webtoon Comic</a>
+      <a class="kc-world-link" id="kc-hub-topbar-link" href="hub.html" data-i18n="worldHub">Learning Hub</a>
     </nav>
-  </div>
+
+    <div class="kc-topbar-right">
+      <div class="kc-controls-row">
+        <div class="kc-lang-switch" role="group" aria-label="Language selection">
+          <button class="kc-lang-btn" type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button class="kc-lang-btn" type="button" data-lang-btn="zh-Hant" aria-pressed="false">繁中</button>
+          <button class="kc-lang-btn" type="button" data-lang-btn="dual" aria-pressed="false">雙語</button>
+        </div>
+
+        <div class="kc-audio-wrap" id="kc-audio-wrap">
+          <div class="kc-audio-pill" role="group" aria-label="Soothing music controls">
+            <button class="kc-ctrl-btn kc-audio-toggle" type="button" id="kc-music-btn" data-active="true" aria-pressed="true">
+              <span aria-hidden="true">♪</span>
+              <span class="kc-audio-label" id="kc-music-label" data-i18n="musicShortReady">Music</span>
+            </button>
+            <button class="kc-ctrl-btn kc-audio-caret" type="button" id="kc-audio-popover-btn" aria-expanded="false" aria-controls="kc-audio-popover" aria-label="Audio settings">▾</button>
+          </div>
+          <div class="kc-audio-popover" id="kc-audio-popover" hidden>
+            <div class="kc-audio-popover__row">
+              <span class="kc-audio-popover__label" data-i18n="audioTrackLabel">Soundtrack</span>
+              <button class="kc-lang-btn kc-audio-track-btn" type="button" id="kc-music-track-btn" title="Switch Peaceful MP3 / Crystal Harp">MP3</button>
+            </div>
+            <label class="kc-audio-popover__row" for="kc-music-vol">
+              <span class="kc-audio-popover__label" data-i18n="audioVolLabel">Volume</span>
+              <input class="kc-music-vol" id="kc-music-vol" type="range" min="0" max="100" value="35" aria-label="Music volume" />
+            </label>
+          </div>
+        </div>
+
+        <button class="kc-ctrl-btn kc-menu-toggle" type="button" data-kc-nav-btn aria-expanded="false" aria-controls="kc-nav-panel" data-i18n="navToggle">
+          Chapters
+        </button>
+      </div>
+
+      <nav class="kc-nav__panel" id="kc-nav-panel" aria-label="Story chapters" hidden>
+        <a class="kc-nav__link kc-nav__link--hub" href="hub.html"><span data-i18n="navHub">Learning Hub &amp; 12 Sanctuaries</span><span class="kc-nav__idx">HUB</span></a>
+        <a class="kc-nav__link kc-nav__link--world" href="comic.html"><span data-i18n="navComic">Webtoon Comic (Vol. 1 &amp; 2 · 20 Ep)</span><span class="kc-nav__idx">20 EP</span></a>
+        <div class="kc-nav__divider" aria-hidden="true"></div>
+        <a class="kc-nav__link" href="#act-arrival"><span data-i18n="navAct1">Act I · The Emerald Glitch</span><span class="kc-nav__idx">01</span></a>
+        <a class="kc-nav__link" href="#act-briefing"><span data-i18n="navBriefing">Story Trailer &amp; Three Worlds</span><span class="kc-nav__idx">INTRO</span></a>
+        <a class="kc-nav__link" href="#act-rail"><span data-i18n="navAct2">Act II · Realms Trail</span><span class="kc-nav__idx">02</span></a>
+        <a class="kc-nav__link" href="#story-reader"><span data-i18n="navReader">52-Scene Storybook Reader</span><span class="kc-nav__idx">52</span></a>
+        <a class="kc-nav__link" href="chapters/chapter-01.html"><span data-i18n="navChapters">Beginner Chapters (1–13) ↗</span><span class="kc-nav__idx">BEG</span></a>
+        <a class="kc-nav__link" href="chapters/chapter-01-advance.html"><span data-i18n="navChaptersAdv">Complete Advance Story (1–13) ↗</span><span class="kc-nav__idx">ADV</span></a>
+        <a class="kc-nav__link" href="#kc-curriculum-sanctuary"><span data-i18n="navCodex">Cast, Realms &amp; Spells Codex</span><span class="kc-nav__idx">03</span></a>
+        <a class="kc-nav__link" href="#act-canopy"><span data-i18n="navAct4">Act IV · Citadel Awakening</span><span class="kc-nav__idx">04</span></a>
+        <a class="kc-nav__link" href="#act-finale"><span data-i18n="navAct5">Act V · Spellkeeper Seal</span><span class="kc-nav__idx">05</span></a>
+      </nav>
+    </div>
+  </header>
 
   <aside class="kc-scrollmap" data-kc-scrollmap aria-label="Storybook elevation guide">
     <div class="kc-scrollmap__rail"></div>
@@ -111,88 +133,95 @@
         <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
 
         <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.50 0 0.22" data-sc-copy>
-          <p class="kc-eyebrow" data-i18n="heroEyebrow">Prologue &middot; Complete Bilingual Storybook</p>
           <h1 class="kc-hero-title" data-i18n="heroTitle">Hero Kai &amp; the Eleven Spells of Kindness</h1>
           <p class="kc-stage-lead" data-i18n="heroLead">
-            When Kai pauses mid-game to help a stuck classmate, an emerald portal carries him into Pythonia. Scroll to hear soothing music and read all 13 parts of his adventure!
+            When Kai pauses to help a stuck classmate, an emerald portal carries him into a quiet kingdom awakened by kindness and code.
           </p>
           <div class="kc-hero-actions">
-            <button class="kc-btn-trailer-mobile" type="button" data-kc-open-cinema data-i18n="heroTrailerBtn">&#9654; Watch Story Trailer (2:36)</button>
-            <a class="kc-btn-primary" href="chapters/chapter-01.html" data-sc-magnet="0.22" data-sc-rise="0" data-i18n="heroChapterBtn">🌱 Start Ch 1 (Beginner) &rarr;</a>
-            <a class="kc-btn-advance" href="chapters/chapter-01-advance.html" data-sc-magnet="0.22" data-sc-rise="0" data-i18n="heroAdvanceBtn">📚 Complete Story (Advance) &rarr;</a>
-            <a class="kc-btn-hub" href="hub.html" data-sc-magnet="0.22" data-sc-rise="0" data-i18n="heroHubBtn">🏰 Learning Hub &amp; Sanctuaries &rarr;</a>
-            <a class="kc-btn-hub" href="comic.html" data-sc-magnet="0.22" data-sc-rise="0" data-i18n="heroComicBtn">📖 Read Webtoon Comic (20 Ep) &rarr;</a>
-            <a class="kc-btn-secondary" href="#story-reader" data-i18n="heroCta">Explore All 13 Chapters &darr;</a>
+            <a class="kc-btn-primary" href="chapters/chapter-01.html" data-sc-magnet="0.2" data-sc-rise="0" data-i18n="heroStartBtn">Start Reading · Ch. 1 →</a>
+            <button class="kc-btn-trailer" type="button" data-kc-open-cinema data-i18n="heroTrailerBtn">&#9654; Watch Trailer (2:36)</button>
           </div>
         </div>
 
         <div class="sc-copy sc-copy--lead" data-sc-cue="0.54 0.96 0.16 0.16" data-sc-copy>
-          <p class="kc-eyebrow" data-i18n="beat2Eyebrow">Chapter 01 &middot; Silent Village</p>
           <h2 class="kc-stage-title" data-i18n="beat2Title">One Kind Word Wakes the Village</h2>
           <p class="kc-stage-lead" data-i18n="beat2Lead">
             Kai kneels to comfort a frightened child instead of drawing his sword, and his golden Spellbook glows with the very first spell: print("Hello!").
           </p>
           <code class="kc-code-pill">print("Hello!")</code>
         </div>
-
-        <button class="kc-hero-hook" type="button" data-sc-cue="0 0.50 0 0.22" data-kc-open-cinema aria-label="Watch Story Trailer">
-          <span class="kc-hero-hook__thumb">
-            <img id="kc-hero-hook-img" src="assets/introvideo/intro-poster-en-portal.webp" alt="Kai entering the emerald portal of Pythonia" />
-            <span class="kc-hero-hook__tag" data-i18n="heroHookTag">CASE FILE &middot; EN / 繁體中文</span>
-            <span class="kc-hero-hook__play" aria-hidden="true">&#9654;</span>
-            <span class="kc-hero-hook__dur" id="kc-hero-hook-dur">2:36</span>
-          </span>
-          <span class="kc-hero-hook__foot">
-            <span class="kc-hero-hook__title" data-i18n="heroHookTitle">Watch Story Trailer</span>
-            <span class="kc-hero-hook__sub" data-i18n="heroHookSub">Click for Cinema Mode &middot; Auto-pauses BGM</span>
-          </span>
-        </button>
       </div>
     </section>
 
-    <!-- ================================================= PROLOGUE BRIEFING BAND -->
-    <section id="act-briefing" data-sc-act="flow" data-sc-drift="#0c1713" aria-label="Case File Pythonia Story Trailer Briefing">
+    <!-- ================================================= PROLOGUE BRIEFING & THREE WORLDS -->
+    <section id="act-briefing" data-sc-act="flow" data-sc-drift="#0c1713" aria-label="Story Trailer and Three Worlds of Pythonia">
+      <div class="kc-briefing__ambient" aria-hidden="true">
+        <img class="kc-briefing__ambient-img" src="assets/hero-whispering-forest.webp" alt="" decoding="async" />
+        <div class="kc-briefing__ambient-veil"></div>
+      </div>
       <div class="kc-briefing__wrap">
         <div class="kc-briefing__card">
           <div class="kc-briefing__stage">
             <video id="kc-briefing-video" class="kc-briefing__video" controls playsinline preload="none"
                    poster="assets/introvideo/intro-poster-en-briefing.webp"></video>
             <div class="kc-briefing__poster-overlay" id="kc-briefing-poster-overlay" role="button" tabindex="0" aria-label="Play Story Trailer inline">
-              <img id="kc-briefing-poster-img" src="assets/introvideo/intro-poster-en-briefing.webp" alt="Evidence board preview of Kai and String in Pythonia" />
-              <span class="kc-briefing__badge-tl" data-i18n="briefingBadgeTop">CASE FILE: PYTHONIA &middot; OFFICIAL INTRO</span>
+              <img id="kc-briefing-poster-img" src="assets/introvideo/intro-poster-en-briefing.webp" alt="Preview of Hero Kai and String in Pythonia" />
               <span class="kc-briefing__play" aria-hidden="true">&#9654;</span>
-              <span class="kc-briefing__badge-bl" data-i18n="briefingBadgeBgm">&#9834; Auto-pauses BGM on play</span>
-              <span class="kc-briefing__badge-br" id="kc-briefing-dur">02:36 &middot; HD</span>
             </div>
             <button class="kc-briefing__popout" id="kc-briefing-popout" type="button" data-kc-open-cinema hidden>&#9974; Cinema</button>
           </div>
 
           <div class="kc-briefing__info">
-            <p class="kc-eyebrow" data-i18n="briefingEyebrow">Prologue Briefing &middot; 2.5 Min Trailer</p>
             <h2 class="kc-briefing__title" data-i18n="briefingTitle">Before You Enter Pythonia</h2>
             <p class="kc-briefing__desc" data-i18n="briefingDesc">
               Not a sword. Not brute force. Watch how Kai's kindness and Python code awaken a frozen kingdom.
             </p>
 
-            <div class="kc-briefing__langwrap">
-              <div class="kc-briefing__langrow" role="group" aria-label="Intro video language">
-                <button class="kc-briefing__langpill" type="button" data-kc-video-lang="en" aria-pressed="true">English &middot; 2:36</button>
-                <button class="kc-briefing__langpill" type="button" data-kc-video-lang="zh" aria-pressed="false">繁體中文 &middot; 2:27</button>
-              </div>
-              <span class="kc-briefing__sync" data-i18n="briefingSyncNote">Auto-syncs with top-right language switcher</span>
+            <div class="kc-briefing__langrow kc-seg-group" role="group" aria-label="Intro video language">
+              <button class="kc-briefing__langpill" type="button" data-kc-video-lang="en" aria-pressed="true">English · 2:36</button>
+              <button class="kc-briefing__langpill" type="button" data-kc-video-lang="zh" aria-pressed="false">繁體中文 · 2:27</button>
             </div>
 
             <div class="kc-briefing__cta">
-              <button class="kc-btn-primary" id="kc-briefing-play-btn" type="button" data-kc-inline-play data-i18n="briefingPlayBtn">&#9654; Play Here</button>
-              <button class="kc-btn-secondary" type="button" data-kc-open-cinema data-i18n="briefingCinemaBtn">&#9974; Cinema Lightbox</button>
+              <button class="kc-btn-primary" id="kc-briefing-play-btn" type="button" data-kc-inline-play data-i18n="briefingPlayBtn">&#9654; Play Trailer</button>
+              <button class="kc-btn-secondary" type="button" data-kc-open-cinema data-i18n="briefingCinemaBtn">Fullscreen Cinema</button>
             </div>
+          </div>
+        </div>
 
-            <div class="kc-briefing__next" id="kc-briefing-next">
-              <span class="kc-briefing__next-label" data-i18n="briefingNextLabel">Ready to dive in?</span>
-              <a href="chapters/chapter-01.html" data-i18n="briefingNextCh1">&#127793; Start Ch 1</a>
-              <a href="comic.html" data-i18n="briefingNextComic">&#128214; 20-Ep Comic</a>
-              <a href="#act-rail" data-i18n="briefingNextRealms">&darr; Realms Trail</a>
-            </div>
+        <div class="kc-worlds-section" aria-label="Three ways to explore Pythonia">
+          <div class="kc-worlds-head">
+            <h2 data-i18n="worldsHeading">Three Ways to Experience Pythonia</h2>
+          </div>
+          <div class="kc-worlds-grid">
+            <article class="kc-world-card">
+              <span class="kc-world-card__meta" data-i18n="worldCard1Meta">13 Chapters · 52 Scenes</span>
+              <h3 data-i18n="worldCard1Title">Interactive Storybook</h3>
+              <p data-i18n="worldCard1Desc">Read the full bilingual tale with soothing music, beginner and complete editions, and spell previews.</p>
+              <div class="kc-world-card__links">
+                <a class="kc-world-card__cta" href="chapters/chapter-01.html" data-i18n="worldCard1Beg">Beginner Ch. 1 →</a>
+                <a class="kc-world-card__sublink" href="chapters/chapter-01-advance.html" data-i18n="worldCard1Adv">Advance Story</a>
+                <a class="kc-world-card__sublink" href="#story-reader" data-i18n="worldCard1Reader">Scene Reader ↓</a>
+              </div>
+            </article>
+
+            <article class="kc-world-card">
+              <span class="kc-world-card__meta" data-i18n="worldCard2Meta">Vol. 1 &amp; 2 · 20 Episodes</span>
+              <h3 data-i18n="worldCard2Title">Webtoon Comic</h3>
+              <p data-i18n="worldCard2Desc">Scroll vertical bilingual manga with a living biome stage and 20 interactive Python spell portals.</p>
+              <div class="kc-world-card__links">
+                <a class="kc-world-card__cta" href="comic.html" data-i18n="worldCard2Cta">Read Webtoon →</a>
+              </div>
+            </article>
+
+            <article class="kc-world-card">
+              <span class="kc-world-card__meta" data-i18n="worldCard3Meta">12 Sanctuaries · 84 Levels</span>
+              <h3 data-i18n="worldCard3Title">Learning Hub &amp; Sanctuaries</h3>
+              <p data-i18n="worldCard3Desc">Practice each spell hands-on with guided typing, live sandboxes, animated clips, and teacher tools.</p>
+              <div class="kc-world-card__links">
+                <a class="kc-world-card__cta kc-btn-hub" href="hub.html" data-i18n="worldCard3Cta">Enter Learning Hub →</a>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -201,105 +230,111 @@
     <!-- =========================================================== ACT 2: PAN -->
     <section id="act-rail" data-sc-act="pan" data-sc-span="5.2" data-sc-drift="#111d17">
       <div class="sc-stage kc-rail__stage" data-sc-stage>
+        <div class="kc-rail__ambient" aria-hidden="true">
+          <video id="kc-rail-ambient-video" class="kc-rail__ambient-video"
+                 src="assets/animations/bring_my_image_to_life_bd1be3c4.mp4"
+                 poster="assets/scenes/20_CH04_S04.webp"
+                 muted loop playsinline preload="metadata"></video>
+          <div class="kc-rail__ambient-veil"></div>
+        </div>
         <header class="kc-rail__head">
-          <p class="kc-eyebrow" data-i18n="railEyebrow">Act II &middot; Realms Across Pythonia</p>
           <h2 data-i18n="railTitle">Follow Kai &amp; String Through Every Realm</h2>
-          <p data-i18n="railLead">Click any realm card below to jump straight into that chapter inside the Part-by-Part Storybook Reader.</p>
+          <p data-i18n="railLead">Select any realm to open its chapter in the Storybook Reader below.</p>
         </header>
 
         <div class="kc-rail__track" data-sc-pan="1">
-          <article class="kc-rail__card" data-sc-tilt="6" data-jump-part="2">
+          <article class="kc-rail__card" data-sc-tilt="5" data-jump-part="2">
             <div class="kc-rail__media">
               <img src="assets/card-01-loom.webp" alt="Grandma Looma smiling beside her wooden tapestry loom with warm lantern light" loading="lazy" />
-              <span class="kc-rail__tag">Part 3 &middot; Loom Forest</span>
             </div>
             <div class="kc-rail__body">
+              <span class="kc-rail__kicker">Part 3 · Loom Forest</span>
               <h3 data-i18n="card1Title">Grandma Looma's Cottage</h3>
-              <p class="kc-rail__spell">WEAVE &middot; print("Hello", "Pythonia!")</p>
+              <p class="kc-rail__spell">WEAVE · print("Hello", "Pythonia!")</p>
               <p class="kc-rail__desc" data-i18n="card1Desc">Grandma Looma shows Kai how commas give words neat space, while a friendly golden pup sniffs his boots.</p>
               <div class="kc-rail__links">
-                <a class="kc-rail__open" href="chapters/chapter-03.html">🌱 Ch 3 Beginner &nearr;</a>
-                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-03-advance.html">📚 Advance (Full) &nearr;</a>
+                <a class="kc-rail__open" href="chapters/chapter-03.html">Ch 3 Beginner ↗</a>
+                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-03-advance.html">Advance ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="kc-rail__card" data-sc-tilt="6" data-jump-part="3">
+          <article class="kc-rail__card" data-sc-tilt="5" data-jump-part="3">
             <div class="kc-rail__media">
               <img src="assets/card-02-iron-outpost.webp" alt="Rocky valley forge outpost with glowing anvil embers" loading="lazy" />
-              <span class="kc-rail__tag">Part 4 &middot; Iron Outpost</span>
             </div>
             <div class="kc-rail__body">
+              <span class="kc-rail__kicker">Part 4 · Iron Outpost</span>
               <h3 data-i18n="card2Title">The Outpost Forge</h3>
-              <p class="kc-rail__spell">FUSE &middot; print("Iron" + "Sword")</p>
+              <p class="kc-rail__spell">FUSE · print("Iron" + "Sword")</p>
               <p class="kc-rail__desc" data-i18n="card2Desc">The horned Blacksmith teaches Kai to weld two broken halves into one solid IronSword with zero gaps.</p>
               <div class="kc-rail__links">
-                <a class="kc-rail__open" href="chapters/chapter-04.html">🌱 Ch 4 Beginner &nearr;</a>
-                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-04-advance.html">📚 Advance (Full) &nearr;</a>
+                <a class="kc-rail__open" href="chapters/chapter-04.html">Ch 4 Beginner ↗</a>
+                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-04-advance.html">Advance ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="kc-rail__card" data-sc-tilt="6" data-jump-part="4">
+          <article class="kc-rail__card" data-sc-tilt="5" data-jump-part="4">
             <div class="kc-rail__media">
               <img src="assets/card-03-whispering.webp" alt="Luminous Forest Spirit among glowing mushrooms and fireflies" loading="lazy" />
-              <span class="kc-rail__tag">Part 5 &middot; Whispering Forest</span>
             </div>
             <div class="kc-rail__body">
+              <span class="kc-rail__kicker">Part 5 · Whispering Forest</span>
               <h3 data-i18n="card3Title">Naming String Patiently</h3>
-              <p class="kc-rail__spell">LISTEN &middot; input("What is your name? ")</p>
+              <p class="kc-rail__spell">LISTEN · input("What is your name? ")</p>
               <p class="kc-rail__desc" data-i18n="card3Desc">Kai pauses quietly to listen for a reply, naming his loyal golden-tan puppy String.</p>
               <div class="kc-rail__links">
-                <a class="kc-rail__open" href="chapters/chapter-05.html">🌱 Ch 5 Beginner &nearr;</a>
-                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-05-advance.html">📚 Advance (Full) &nearr;</a>
+                <a class="kc-rail__open" href="chapters/chapter-05.html">Ch 5 Beginner ↗</a>
+                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-05-advance.html">Advance ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="kc-rail__card" data-sc-tilt="6" data-jump-part="6">
+          <article class="kc-rail__card" data-sc-tilt="5" data-jump-part="6">
             <div class="kc-rail__media">
               <img src="assets/card-04-cavern.webp" alt="Three glowing treasure chests beside the Silver-Leafed Tree" loading="lazy" />
-              <span class="kc-rail__tag">Parts 6&ndash;7 &middot; Three Chests</span>
             </div>
             <div class="kc-rail__body">
+              <span class="kc-rail__kicker">Parts 6–7 · Three Chests</span>
               <h3 data-i18n="card4Title">Vaults &amp; Silver-Leafed Tree</h3>
-              <p class="kc-rail__spell">MULTI-VAULT &middot; hp, mana, gold = 100, 50, 10</p>
+              <p class="kc-rail__spell">MULTI-VAULT · hp, mana, gold = 100, 50, 10</p>
               <p class="kc-rail__desc" data-i18n="card4Desc">Kai locks HP, Mana, and Gold in a single breath before the Great Wizard's emerald farewell.</p>
               <div class="kc-rail__links">
-                <a class="kc-rail__open" href="chapters/chapter-07.html">🌱 Ch 7 Beginner &nearr;</a>
-                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-07-advance.html">📚 Advance (Full) &nearr;</a>
+                <a class="kc-rail__open" href="chapters/chapter-07.html">Ch 7 Beginner ↗</a>
+                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-07-advance.html">Advance ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="kc-rail__card" data-sc-tilt="6" data-jump-part="8">
+          <article class="kc-rail__card" data-sc-tilt="5" data-jump-part="8">
             <div class="kc-rail__media">
               <img src="assets/card-05-sunnybrook.webp" alt="Hero Kai overlooking Sunnybrook Valley waterfalls beneath a radiant rainbow" loading="lazy" />
-              <span class="kc-rail__tag">Part 9 &middot; Sunnybrook</span>
             </div>
             <div class="kc-rail__body">
+              <span class="kc-rail__kicker">Part 9 · Sunnybrook</span>
               <h3 data-i18n="card5Title">Crystal Spirits &amp; Sunnybrook</h3>
-              <p class="kc-rail__spell">SHAPESHIFT &middot; type() &amp; str String</p>
+              <p class="kc-rail__spell">SHAPESHIFT · type() &amp; str String</p>
               <p class="kc-rail__desc" data-i18n="card5Desc">Four crystal spirits rebuild storm-hit homes, and String gains a telepathic text ribbon.</p>
               <div class="kc-rail__links">
-                <a class="kc-rail__open" href="chapters/chapter-09.html">🌱 Ch 9 Beginner &nearr;</a>
-                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-09-advance.html">📚 Advance (Full) &nearr;</a>
+                <a class="kc-rail__open" href="chapters/chapter-09.html">Ch 9 Beginner ↗</a>
+                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-09-advance.html">Advance ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="kc-rail__card" data-sc-tilt="6" data-jump-part="12">
+          <article class="kc-rail__card" data-sc-tilt="5" data-jump-part="12">
             <div class="kc-rail__media">
               <img src="assets/card-06-citadel.webp" alt="Hero Kai facing the armored Bug King inside the Citadel of Core" loading="lazy" />
-              <span class="kc-rail__tag">Parts 11&ndash;13 &middot; Citadel</span>
             </div>
             <div class="kc-rail__body">
+              <span class="kc-rail__kicker">Parts 11–13 · Citadel</span>
               <h3 data-i18n="card6Title">Citadel of Core &amp; Dawn</h3>
-              <p class="kc-rail__spell">SIGHT &amp; FATE &middot; == &amp; if / elif / else</p>
+              <p class="kc-rail__spell">SIGHT &amp; FATE · == &amp; if / elif / else</p>
               <p class="kc-rail__desc" data-i18n="card6Desc">With Dwarven armor and all 11 spells, Kai frees the Baby Praying Mantis Spell Guardian.</p>
               <div class="kc-rail__links">
-                <a class="kc-rail__open" href="chapters/chapter-13.html">🌱 Ch 13 Beginner &nearr;</a>
-                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-13-advance.html">📚 Advance (Full) &nearr;</a>
+                <a class="kc-rail__open" href="chapters/chapter-13.html">Ch 13 Beginner ↗</a>
+                <a class="kc-rail__open kc-rail__open--adv" href="chapters/chapter-13-advance.html">Advance ↗</a>
               </div>
             </div>
           </article>
@@ -315,24 +350,29 @@
         <section class="kc-reader" id="story-reader" aria-label="Complete Hero Kai Storybook Reader">
           <div class="kc-reader__header">
             <div>
-              <p class="kc-eyebrow" data-i18n="readerEyebrow">Complete Illustrated Storybook &middot; 52 Scenes</p>
               <h2 data-i18n="readerTitle">Read Hero Kai's Adventure Scene by Scene</h2>
               <p class="kc-reader__sub" data-i18n="readerSub">
-                Flip through all 4 illustrated scenes in each chapter (52 pages total), open dedicated multi-page chapters, or read in English &amp; Traditional Chinese!
+                Flip through all 52 bilingual scenes, switch view layouts, or open full-screen chapter editions.
               </p>
             </div>
-            <div class="kc-reader__modebar">
-              <a class="kc-btn-primary kc-open-chapter-main" id="kc-open-chapter-link" href="chapters/chapter-01.html" data-i18n="openChapterPage">🌱 Open Ch 1 (Beginner) &nearr;</a>
-              <a class="kc-btn-advance kc-open-chapter-main" id="kc-open-advance-link" href="chapters/chapter-01-advance.html" data-i18n="openAdvancePage">📚 Open Ch 1 (Advance Full) &nearr;</a>
-              <button class="kc-pill" type="button" id="kc-mode-paged" aria-pressed="true" data-i18n="modePaged">Quick Preview (52 Pages)</button>
-              <button class="kc-pill" type="button" id="kc-mode-spread" aria-pressed="false" data-i18n="modeSpread">4-Scene Spread</button>
-              <button class="kc-pill" type="button" id="kc-mode-all" aria-pressed="false" data-i18n="modeAll">All 13 Chapters</button>
+            <div class="kc-reader__modebar kc-seg-group" role="group" aria-label="Storybook reader view mode">
+              <button class="kc-seg-btn" type="button" id="kc-mode-paged" aria-pressed="true" data-i18n="modePaged">Scene by Scene</button>
+              <button class="kc-seg-btn" type="button" id="kc-mode-spread" aria-pressed="false" data-i18n="modeSpread">4-Scene Spread</button>
+              <button class="kc-seg-btn" type="button" id="kc-mode-all" aria-pressed="false" data-i18n="modeAll">All 13 Chapters</button>
             </div>
           </div>
 
           <div class="kc-progress-track">
             <div class="kc-progress-bar"><div class="kc-progress-fill" id="kc-reader-progress-fill"></div></div>
-            <span class="kc-progress-label" id="kc-reader-progress-label">Page 1 of 52 &middot; Chapter 1 / 13</span>
+            <span class="kc-progress-label" id="kc-reader-progress-label">Page 1 of 52 · Chapter 1 / 13</span>
+          </div>
+
+          <div class="kc-reader__editions">
+            <span class="kc-reader__editions-label" data-i18n="editionsLabel">Full-screen chapter editions</span>
+            <div class="kc-reader__editions-links">
+              <a class="kc-btn-primary kc-open-chapter-main" id="kc-open-chapter-link" href="chapters/chapter-01.html" data-i18n="openChapterPage">Open Ch. 1 Beginner ↗</a>
+              <a class="kc-btn-secondary kc-open-chapter-main" id="kc-open-advance-link" href="chapters/chapter-01-advance.html" data-i18n="openAdvancePage">Open Ch. 1 Advance ↗</a>
+            </div>
           </div>
 
           <div class="kc-chapter-tabs" id="kc-chapter-tabs" role="tablist" aria-label="Story chapters 1 to 13"></div>
@@ -349,13 +389,12 @@
         <!-- Supporting Spread + Constellation -->
         <div class="kc-spread">
           <div class="kc-spread__copy" data-sc-in>
-            <p class="kc-eyebrow" data-i18n="spreadEyebrow">The Three Pillars of Kindness</p>
             <h2 data-i18n="spreadTitle">Every Spell Grows From a Gentle Heart</h2>
             <p data-i18n="spreadP1">
               From Silent Village to Master Grimsby's Dwarven Forge, every Python spell in Kai's journey teaches both clear thinking and kindness: Love Others, Love Yourself, and Love the Earth.
             </p>
             <p data-i18n="spreadP2">
-              Meet all eight characters of Pythonia below and explore the 12 canonical realms and 11 Ancient Spells.
+              Explore the cast, 12 canonical realms, and 11 Ancient Spells in the Codex below.
             </p>
           </div>
 
@@ -385,51 +424,71 @@
 
         <section class="kc-sanctuary" id="kc-curriculum-sanctuary" aria-label="Canonical cast, realms, and spells">
           <div class="kc-sanctuary__head">
-            <div>
-              <p class="kc-eyebrow" data-i18n="codexEyebrow">Interactive Codex</p>
-              <h2 data-i18n="codexTitle">Cast, Realms &amp; Eleven Spells</h2>
-            </div>
-            <div class="kc-filters" id="kc-value-filters" role="group" aria-label="Filter codex by Kindness Value">
-              <button class="kc-pill" type="button" data-value="all" aria-pressed="true" data-i18n="filterAll">All Values (13)</button>
-              <button class="kc-pill" type="button" data-value="love-others" aria-pressed="false" data-i18n="filterOthers">Love Others</button>
-              <button class="kc-pill" type="button" data-value="love-yourself" aria-pressed="false" data-i18n="filterYourself">Love Yourself</button>
-              <button class="kc-pill" type="button" data-value="love-earth" aria-pressed="false" data-i18n="filterEarth">Love the Earth</button>
+            <h2 data-i18n="codexTitle">Cast, Realms &amp; Eleven Spells</h2>
+            <div class="kc-codex-tabs" role="tablist" aria-label="Codex sections">
+              <button class="kc-codex-tab" type="button" role="tab" data-codex-tab="cast" aria-selected="true" data-i18n="tabCast">Characters (8)</button>
+              <button class="kc-codex-tab" type="button" role="tab" data-codex-tab="realms" aria-selected="false" data-i18n="tabRealms">Kingdom Realms (12)</button>
+              <button class="kc-codex-tab" type="button" role="tab" data-codex-tab="spells" aria-selected="false" data-i18n="tabSpells">Eleven Spells (13)</button>
             </div>
           </div>
 
-          <div>
-            <p class="kc-block-title" data-i18n="castHeading">Storybook Characters (8 Cast)</p>
+          <div class="kc-filters kc-seg-group" id="kc-value-filters" role="group" aria-label="Filter codex by Kindness Value" hidden>
+            <button class="kc-pill" type="button" data-value="all" aria-pressed="true" data-i18n="filterAll">All Values</button>
+            <button class="kc-pill" type="button" data-value="love-others" aria-pressed="false" data-i18n="filterOthers">Love Others</button>
+            <button class="kc-pill" type="button" data-value="love-yourself" aria-pressed="false" data-i18n="filterYourself">Love Yourself</button>
+            <button class="kc-pill" type="button" data-value="love-earth" aria-pressed="false" data-i18n="filterEarth">Love the Earth</button>
+          </div>
+
+          <div class="kc-codex-panel" data-codex-panel="cast" role="tabpanel">
             <div class="kc-cast-grid" id="kc-cast-grid"></div>
           </div>
 
-          <div>
-            <p class="kc-block-title" data-i18n="realmsHeading">Twelve Story Realms (ENV_R00 to ENV_R11)</p>
+          <div class="kc-codex-panel" data-codex-panel="realms" role="tabpanel" hidden>
             <div class="kc-district-grid" id="kc-district-grid"></div>
           </div>
 
-          <div>
-            <p class="kc-block-title" data-i18n="spellsHeading">Prologue, Eleven Ancient Spells &amp; Epilogue</p>
+          <div class="kc-codex-panel" data-codex-panel="spells" role="tabpanel" hidden>
             <div class="kc-chapters" id="kc-chapter-list"></div>
           </div>
         </section>
       </div>
     </section>
 
-    <!-- ========================================================= ACT 4: SCRUB -->
-    <section id="act-canopy" data-sc-act="scrub" data-sc-span="4.1" data-sc-dwell="0.28" data-sc-drift="#0b1713">
+    <!-- ========================================================= ACT 4: PARALLAX -->
+    <section id="act-canopy" data-sc-act="pin" data-sc-span="3.0" data-sc-drift="#0b1713" data-pb-stage="citadel">
       <div class="sc-stage" data-sc-stage>
-        <picture class="sc-stage__poster-wrap">
-          <source media="(max-width: 860px)" srcset="assets/04-poster-p.webp" />
-          <img class="sc-stage__poster" src="assets/04-poster.webp" alt="Hero Kai facing the armored Bug King inside the Citadel of Core transitioning to golden dawn" />
-        </picture>
-        <video data-sc-scrub data-sc-src="assets/04-citadel.mp4" data-sc-src-mobile="assets/04-citadel-m.mp4"
-               poster="assets/04-poster.webp" muted playsinline preload="none" aria-hidden="true"></video>
+        <div class="kc-pb-frame kc-pb-frame--citadel" aria-hidden="true">
+          <div class="kc-pb-plane kc-pb-bg-day">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/citadel/m_c12_day.webp" />
+              <img src="assets/parallax/citadel/c12_day.webp" alt="" decoding="async" />
+            </picture>
+          </div>
+          <div class="kc-pb-plane kc-pb-bg-dusk">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/citadel/m_c12_dusk.webp" />
+              <img src="assets/parallax/citadel/c12_dusk.webp" alt="" decoding="async" />
+            </picture>
+          </div>
+          <div class="kc-pb-plane kc-pb-hero kc-pb-hero--citadel">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/citadel/m_c12_hero.webp" />
+              <img src="assets/parallax/citadel/c12_hero.webp" alt="Hero Kai, String, and the Baby Praying Mantis confronting the Bug King inside the Citadel of Core" decoding="async" />
+            </picture>
+          </div>
+          <div class="kc-pb-spotlight"></div>
+          <div class="kc-pb-plane kc-pb-fg">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/citadel/m_c12_fg.webp" />
+              <img src="assets/parallax/citadel/c12_fg.webp" alt="" decoding="async" />
+            </picture>
+          </div>
+        </div>
         <canvas class="kc-stage-canvas" id="kc-dawn-canvas" aria-hidden="true"></canvas>
         <div class="kc-citadel-flash" id="kc-citadel-flash" aria-hidden="true"></div>
         <div class="sc-scrim sc-scrim--lead kc-canopy-scrim" aria-hidden="true"></div>
 
         <div class="sc-copy sc-copy--lead" data-sc-cue="0 0.35 0 0.16" data-sc-copy>
-          <p class="kc-eyebrow" data-i18n="act4Eyebrow">Act IV &middot; Citadel of Core Finale</p>
           <h2 class="kc-stage-title" data-i18n="act4Title">All Eleven Spells Shatter the Dark Shell</h2>
           <p class="kc-stage-lead" data-i18n="act4Lead">
             With String dashing beside him and glowing == Sight eyes, Kai spots the flaw in the Bug King's armor and frees the tiny emerald Baby Praying Mantis Spell Guardian.
@@ -437,45 +496,75 @@
         </div>
 
         <div class="sc-copy sc-copy--lead" data-sc-cue="0.37 0.67 0.12 0.10" data-sc-copy>
-          <p class="kc-eyebrow" data-i18n="attuneEyebrow">Epilogue Awakening</p>
           <h2 class="kc-stage-title" data-i18n="attuneTitle">Choose Your Kindness Promise</h2>
           <p class="kc-stage-lead" data-i18n="attuneLead">
             Pick a Kindness Pillar for your Spellkeeper Seal, then keep scrolling to watch the morning meadow bloom.
           </p>
           <div class="kc-console-panel">
-            <div class="kc-console-row" id="kc-attune-row">
-              <button class="kc-attune-btn" type="button" data-attune="Love Others" data-sc-magnet="0.28" data-sc-rise="0" aria-pressed="true" data-i18n="filterOthers">Love Others</button>
-              <button class="kc-attune-btn" type="button" data-attune="Love Yourself" data-sc-magnet="0.28" data-sc-rise="0" aria-pressed="false" data-i18n="filterYourself">Love Yourself</button>
-              <button class="kc-attune-btn" type="button" data-attune="Love the Earth" data-sc-magnet="0.28" data-sc-rise="0" aria-pressed="false" data-i18n="filterEarth">Love the Earth</button>
+            <div class="kc-console-row kc-seg-group" id="kc-attune-row">
+              <button class="kc-attune-btn" type="button" data-attune="Love Others" data-sc-magnet="0.18" data-sc-rise="0" aria-pressed="true" data-i18n="filterOthers">Love Others</button>
+              <button class="kc-attune-btn" type="button" data-attune="Love Yourself" data-sc-magnet="0.18" data-sc-rise="0" aria-pressed="false" data-i18n="filterYourself">Love Yourself</button>
+              <button class="kc-attune-btn" type="button" data-attune="Love the Earth" data-sc-magnet="0.18" data-sc-rise="0" aria-pressed="false" data-i18n="filterEarth">Love the Earth</button>
             </div>
             <p class="kc-console-readout" id="kc-attune-readout">
-              Attuned Pillar: Love Others &middot; Voice, Weave, Fuse &amp; Fate ready for your finale seal.
+              Attuned Pillar: Love Others · Voice, Weave, Fuse &amp; Fate ready for your finale seal.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================== ACT 5: PIN -->
-    <section id="act-finale" data-sc-act="pin" data-sc-span="1.35" data-sc-drift="#0d1713">
+    <!-- =========================================================== ACT 5: PARALLAX PIN -->
+    <section id="act-finale" data-sc-act="pin" data-sc-span="1.65" data-sc-drift="#0d1713" data-pb-stage="sanctuary">
       <div class="sc-stage" data-sc-stage>
-        <img class="kc-finale-bg" src="assets/05-sanctuary.webp" alt="Hero Kai resting peacefully in a blooming wildflower meadow under sunny skies" />
+        <div class="kc-pb-frame kc-pb-frame--sanctuary" aria-hidden="true">
+          <div class="kc-pb-plane kc-pb-bg-day">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/sanctuary/mobile/layer_1a_day.webp" />
+              <img src="assets/parallax/sanctuary/desktop/layer_1a_day.webp" alt="" decoding="async" />
+            </picture>
+          </div>
+          <div class="kc-pb-plane kc-pb-bg-dusk">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/sanctuary/mobile/layer_1b_dusk.webp" />
+              <img src="assets/parallax/sanctuary/desktop/layer_1b_dusk.webp" alt="" decoding="async" />
+            </picture>
+          </div>
+          <div class="kc-pb-plane kc-pb-mid">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/sanctuary/mobile/layer_2_midground.webp" />
+              <img src="assets/parallax/sanctuary/desktop/layer_2_midground.webp" alt="" decoding="async" />
+            </picture>
+          </div>
+          <div class="kc-pb-plane kc-pb-hero kc-pb-hero--sanctuary">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/sanctuary/mobile/layer_3_hero.webp" />
+              <img src="assets/parallax/sanctuary/desktop/layer_3_hero.webp" alt="Hero Kai holding the glowing Spellkeeper scroll above Pythonia valley" decoding="async" />
+            </picture>
+          </div>
+          <div class="kc-pb-spotlight"></div>
+          <div class="kc-pb-plane kc-pb-fg">
+            <picture>
+              <source media="(max-width: 820px) and (orientation: portrait)" srcset="assets/parallax/sanctuary/mobile/layer_4_foreground.webp" />
+              <img src="assets/parallax/sanctuary/desktop/layer_4_foreground.webp" alt="" decoding="async" />
+            </picture>
+          </div>
+        </div>
         <canvas class="kc-stage-canvas" id="kc-lantern-canvas" aria-hidden="true"></canvas>
         <div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
 
         <div class="sc-copy sc-copy--lead kc-seal-card" data-sc-cue="0.06" data-sc-copy>
-          <p class="kc-eyebrow" data-i18n="act5Eyebrow">Act V &middot; Dawn Sanctuary Finale</p>
           <h2 data-i18n="act5Title">Stamp Your Spellkeeper Certificate</h2>
           <p data-i18n="act5Lead">
             Type your name and what you learned from Kai, draw a Jing Si Aphorism to take home, and download your 960x540 certificate featuring Hero Kai!
           </p>
           <div class="kc-seal-inputs">
-            <div>
-              <label for="kc-seal-name" class="sc-sr-only">Apprentice name</label>
+            <div class="kc-seal-field">
+              <label for="kc-seal-name" class="kc-seal-label" data-i18n="sealNameLabel">Apprentice name</label>
               <input class="kc-seal-input" id="kc-seal-name" type="text" maxlength="28" value="Hero Kai" placeholder="Enter your name" />
             </div>
-            <div>
-              <label for="kc-seal-note" class="sc-sr-only">Kindness promise or takeaway note</label>
+            <div class="kc-seal-field">
+              <label for="kc-seal-note" class="kc-seal-label" data-i18n="sealNoteLabel">Kindness promise or takeaway</label>
               <input class="kc-seal-input" id="kc-seal-note" type="text" maxlength="64" value="" placeholder="What kindness lesson did you learn from Kai?" />
             </div>
           </div>
@@ -570,6 +659,7 @@
       </div>
     </div>
   </div>
+  <!-- ========================================================================
        MODULAR JAVASCRIPT ARCHITECTURE
        1. ScrollCraft Engine
        2. Offline-Safe Data Fallbacks (world.json & jingsi_aphorisms.json)
@@ -595,6 +685,7 @@
   <script defer src="js/modules/codex-sanctuary.js"></script>
   <script defer src="js/modules/certificate-exporter.js"></script>
   <script defer src="js/modules/intro-briefing.js"></script>
+  <script defer src="js/modules/parallax-banana-stages.js"></script>
   <!-- Future modules: <script defer src="js/modules/your-new-module.js"></script> -->
 
   <!-- Bootstrapper -->

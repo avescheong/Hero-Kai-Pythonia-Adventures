@@ -44,41 +44,86 @@
   stroke-dashoffset: calc(920 * (1 - clamp(0, var(--kc-circuit-p, 1), 1)));
 }
 
-.kc-sanctuary { display: grid; gap: clamp(32px, 5vh, 52px); }
+.kc-sanctuary {
+  scroll-margin-top: 82px;
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  max-width: 100%;
+}
+.kc-sanctuary > * {
+  min-width: 0;
+  max-width: 100%;
+}
 .kc-sanctuary__head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid rgba(140, 240, 189, 0.16);
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--kc-border);
+  min-width: 0;
 }
 .kc-sanctuary__head h2 {
-  margin: 0;
+  margin: 0 0 14px;
   font-family: var(--sc-font-display);
-  font-size: clamp(1.6rem, 2.9vw, 2.4rem);
+  font-size: clamp(1.65rem, 2.9vw, 2.4rem);
+  letter-spacing: -0.02em;
   color: #faf6ed;
 }
-.kc-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.kc-codex-tabs {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 28px);
+  margin-bottom: -1px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.kc-codex-tabs::-webkit-scrollbar { display: none; }
+.kc-codex-tab {
+  appearance: none;
+  cursor: pointer;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 8px 2px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--sc-ink-soft);
+  white-space: nowrap;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.kc-codex-tab:hover { color: var(--sc-ink); }
+.kc-codex-tab[aria-selected="true"] {
+  color: var(--kc-gold);
+  border-bottom-color: var(--kc-gold);
+  font-weight: 600;
+}
+.kc-codex-panel[hidden] { display: none; }
+.kc-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-self: start;
+}
+.kc-filters[hidden] { display: none; }
 .kc-pill {
   appearance: none;
   cursor: pointer;
-  padding: 8px 14px;
+  padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(140, 240, 189, 0.28);
-  background: #102019;
-  color: var(--sc-ink);
-  font-family: var(--sc-font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.03em;
-  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+  border: 0;
+  background: transparent;
+  color: var(--sc-ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background 180ms ease, color 180ms ease;
 }
+.kc-pill:hover { color: var(--sc-ink); }
 .kc-pill[aria-pressed="true"] {
   background: var(--sc-accent);
   color: var(--sc-accent-ink);
-  border-color: var(--sc-accent);
-  font-weight: 700;
 }
 
 .kc-block-title {
@@ -219,23 +264,15 @@
   background: linear-gradient(180deg, rgba(16, 29, 24, 0.1) 20%, rgba(16, 29, 24, 0.96) 100%);
   pointer-events: none;
 }
-.kc-district-card__zone {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(8, 17, 13, 0.84);
-  border: 1px solid rgba(255, 210, 133, 0.4);
+.kc-district-card__zone-line {
   font-family: var(--sc-font-mono);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   color: var(--kc-gold);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
 }
 .kc-district-card__body {
-  padding: 0 15px 15px;
-  margin-top: -16px;
+  padding: 0 16px 16px;
+  margin-top: -12px;
   position: relative;
   z-index: 2;
   display: flex;

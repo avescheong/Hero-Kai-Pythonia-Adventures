@@ -1,38 +1,40 @@
 /* ============================================================================
  * 06-responsive.css
  * Hero Kai · Pythonia: Responsive Breakpoints & Reduced-Motion Overrides
- * ============================================================================
- * Breakpoints:
- *   - <= 1360px (compact desktop)
- *   - <= 1024px (tablet landscape)
- *   - <= 860px  (tablet portrait / mobile nav adaptation)
- *   - <= 640px  (mobile handset)
- *   - <= 520px  (compact mobile)
- *   - <= 700px height (short landscape viewports)
- *   - prefers-reduced-motion: reduce
  * ============================================================================ */
 
-/* ---- Responsive Rules --------------------------------------------------- */
 @media (max-width: 1360px) and (min-width: 1025px) {
-  #act-registry .sc-wrap { max-width: calc(100vw - 148px); }
+  #act-registry .sc-wrap { max-width: calc(100vw - 120px); }
 }
+
 @media (max-width: 1024px) {
   .kc-scrollmap { display: none; }
 }
+
+@media (max-width: 980px) {
+  .kc-world-nav { display: none; }
+}
+
 @media (max-width: 860px) {
-  .kc-seal__sub { display: none; }
-  .kc-seal { max-width: calc(100vw - 230px); }
-  .kc-seal__title { font-size: 0.8rem; }
-  .kc-ctrl-btn { padding: 6px 9px; font-size: 0.68rem; }
-  .kc-lang-btn { padding: 4px 8px; font-size: 0.68rem; }
-  .kc-hub-pill { padding: 5px 9px; font-size: 0.68rem; }
+  .kc-header {
+    height: 58px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .kc-seal__title { font-size: 0.88rem; }
+  .kc-controls-row { gap: 6px; }
+  .kc-ctrl-btn { padding: 5px 9px; font-size: 0.74rem; }
+  .kc-lang-btn { padding: 4px 7px; font-size: 0.72rem; }
+  .kc-audio-toggle { padding: 5px 6px 5px 9px; }
+  .kc-audio-caret { padding: 5px 6px; }
+
   .kc-rail__stage {
     justify-content: flex-start;
-    padding-top: 74px;
+    padding-top: 76px;
     padding-bottom: 18px;
   }
   .kc-rail__head { margin-bottom: 14px; }
-  .kc-rail__head p { font-size: 0.86rem; }
+  .kc-rail__head p { font-size: 0.88rem; }
   .kc-story-card,
   .kc-chapter-spread,
   .kc-spread {
@@ -45,14 +47,16 @@
     flex: 0 0 min(82vw, 330px);
     height: min(52svh, 380px);
   }
-  .kc-rail__body { padding: 11px 13px 12px; }
+  .kc-rail__body { padding: 12px 14px 13px; }
   .kc-rail__body h3 { font-size: 1.08rem; }
   .kc-rail__desc { font-size: 0.78rem; }
+  .kc-reader__modebar { width: 100%; overflow-x: auto; }
+  .kc-seg-btn { padding: 6px 11px; font-size: 0.76rem; }
   .kc-seal-card {
     bottom: 0.9rem;
-    padding: 13px 14px;
+    padding: 15px 16px;
   }
-  .kc-seal-inputs { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .kc-seal-inputs { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .kc-plane--arch { display: none; }
   #act-canopy .sc-stage video[data-sc-scrub],
   #act-canopy .sc-stage .sc-stage__poster {
@@ -61,26 +65,51 @@
   }
   .sc-scrim--lead {
     background: linear-gradient(to top,
-      color-mix(in oklab, var(--sc-canvas) 97%, transparent) 0%,
-      color-mix(in oklab, var(--sc-canvas) 91%, transparent) 52%,
-      color-mix(in oklab, var(--sc-canvas) 70%, transparent) 74%,
+      color-mix(in oklab, var(--sc-canvas) 96%, transparent) 0%,
+      color-mix(in oklab, var(--sc-canvas) 88%, transparent) 48%,
+      color-mix(in oklab, var(--sc-canvas) 54%, transparent) 72%,
       transparent 92%);
   }
 }
+
 @media (max-width: 640px) {
-  .kc-music-vol,
-  #kc-music-track-btn { display: none; }
-  .kc-reader { scroll-margin-top: 104px; }
+  .kc-audio-label { display: none; }
+  .kc-audio-toggle { padding: 5px 8px; }
+  .kc-reader { scroll-margin-top: 72px; }
+  .kc-reader__modebar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    overflow: visible;
+  }
+  .kc-reader__modebar .kc-seg-btn {
+    padding: 6px 4px;
+    font-size: 0.72rem;
+    text-align: center;
+    justify-content: center;
+  }
+  .kc-reader__editions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
+
 @media (max-width: 520px) {
-  .kc-seal { display: none; }
+  .kc-seal__meta { display: none; }
+  .kc-header { padding: 0 10px; gap: 6px; }
+  .kc-controls-row { gap: 5px; }
+  .kc-lang-btn { padding: 4px 6px; font-size: 0.7rem; }
+  .kc-menu-toggle { padding: 5px 9px; font-size: 0.72rem; }
+  .kc-codex-tab { font-size: 0.82rem; padding: 8px 0 12px; }
 }
+
 @media (max-height: 700px) and (max-width: 860px) {
   .kc-seal-card h2 { font-size: 1.25rem; }
   .kc-seal-card p { font-size: 0.8rem; margin-bottom: 8px; }
   .kc-seal-aphorism { font-size: 0.76rem; padding: 6px 10px; margin-bottom: 8px; }
   .kc-seal-preview { width: 144px; height: 81px; }
 }
+
 @media (max-width: 768px) and (orientation: portrait) {
   .kc-story-card__imgwrap {
     aspect-ratio: 9 / 16;
@@ -98,6 +127,7 @@
     object-position: center 60%;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .kc-circuit-trace { stroke-dashoffset: 0; }
   .kc-stage-canvas { display: none; }

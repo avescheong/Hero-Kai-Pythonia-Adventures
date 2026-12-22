@@ -18,21 +18,65 @@
 
   App.registerModule("navigation-scrollmap", {
     init(app) {
+      const kcHeader = document.getElementById("kc-header");
       const navBtn = document.querySelector("[data-kc-nav-btn]");
       const navPanel = document.getElementById("kc-nav-panel");
+      const audioBtn = document.getElementById("kc-audio-popover-btn");
+      const audioPopover = document.getElementById("kc-audio-popover");
+
+      const closeNav = () => {
+        if (navBtn && navPanel) {
+          navBtn.setAttribute("aria-expanded", "false");
+          navPanel.hidden = true;
+        }
+      };
+
+      const closeAudio = () => {
+        if (audioBtn && audioPopover) {
+          audioBtn.setAttribute("aria-expanded", "false");
+          audioPopover.hidden = true;
+        }
+      };
+
       if (navBtn && navPanel) {
-        navBtn.addEventListener("click", () => {
+        navBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
           const open = navBtn.getAttribute("aria-expanded") === "true";
+          closeAudio();
           navBtn.setAttribute("aria-expanded", String(!open));
           navPanel.hidden = open;
         });
         navPanel.querySelectorAll("a").forEach((link) => {
-          link.addEventListener("click", () => {
-            navBtn.setAttribute("aria-expanded", "false");
-            navPanel.hidden = true;
-          });
+          link.addEventListener("click", closeNav);
         });
       }
+
+      if (audioBtn && audioPopover) {
+        audioBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = audioBtn.getAttribute("aria-expanded") === "true";
+          closeNav();
+          audioBtn.setAttribute("aria-expanded", String(!open));
+          audioPopover.hidden = open;
+        });
+        audioPopover.addEventListener("click", (e) => e.stopPropagation());
+      }
+
+      document.addEventListener("click", (e) => {
+        if (navPanel && !navPanel.hidden && !navPanel.contains(e.target) && e.target !== navBtn) {
+          closeNav();
+        }
+        if (audioPopover && !audioPopover.hidden && !audioPopover.contains(e.target) && e.target !== audioBtn) {
+          closeAudio();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeNav();
+          closeAudio();
+        }
+      });
 
       /* ---- Scrollmap Spine & Act 4 Scrim Opening & Act 3 Circuit ----------- */
       const riverTrace = document.getElementById("kc-river-trace");
@@ -51,6 +95,9 @@
       const actEls = scrollNodes.map((n) => document.querySelector(n.getAttribute("data-target")));
 
       const syncScrollDecor = () => {
+        if (kcHeader) {
+          kcHeader.classList.toggle("is-scrolled", window.scrollY > 36);
+        }
         const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         const globalP = clamp01(window.scrollY / maxScroll);
         document.documentElement.style.setProperty("--kc-scroll", globalP.toFixed(4));
@@ -74,60 +121,32 @@
           node.setAttribute("data-active", idx === activeIdx ? "true" : "false");
         });
 
-        /* Act 4 Scrim Opening + Sword Charge / Kai+String Dash / Slow-Fading White Flash */
+        /* Act 4 Scrim Opening + Gentle Golden Dawn Bloom for Parallax Banana 3 Citadel */
         if (actCanopy) {
           const rect = actCanopy.getBoundingClientRect();
           const span = Math.max(1, actCanopy.offsetHeight - window.innerHeight);
           const p = clamp01(-rect.top / span);
           let op = 1;
-          if (p > 0.725) {
-            const t = clamp01((p - 0.725) / (0.86 - 0.725));
-            op = 1 - t * 0.92;
+          if (p > 0.72) {
+            const t = clamp01((p - 0.72) / (0.90 - 0.72));
+            op = 1 - t * 0.42;
           }
           actCanopy.style.setProperty("--kc-canopy-scrim-op", op.toFixed(3));
 
-          let scale = 1;
-          let tx = 0;
-          let ty = 0;
           let flash = 0;
           if (!reducedMotion) {
             const smooth = (a, b, v) => {
               const t = clamp01((v - a) / (b - a));
               return t * t * (3 - 2 * t);
             };
-            if (p <= 0.36) {
-              const t = smooth(0.02, 0.36, p);
-              scale = 1 + 0.07 * t;
-              tx = 18 * t;
-              ty = 8 * t;
-            } else if (p <= 0.74) {
-              const t = smooth(0.36, 0.73, p);
-              scale = 1.07 + 0.13 * t;
-              tx = 18 * (1 - t) - 46 * t;
-              ty = 8 * (1 - t);
-            } else {
-              const t = smooth(0.74, 0.94, p);
-              scale = 1.20 - 0.18 * t;
-              tx = -46 * (1 - t);
-              ty = 0;
-            }
-            const maxPanX = actCanopy.clientWidth * Math.max(0, scale - 1) * 0.4;
-            const maxPanY = window.innerHeight * Math.max(0, scale - 1) * 0.38;
-            tx = Math.max(-maxPanX, Math.min(maxPanX, tx));
-            ty = Math.max(-maxPanY, Math.min(maxPanY, ty));
-
-            if (p >= 0.73 && p < 0.785) {
-              flash = smooth(0.73, 0.785, p) * 0.99;
-            } else if (p >= 0.785 && p <= 0.985) {
-              const fadeT = clamp01((p - 0.785) / (0.985 - 0.785));
-              flash = 0.99 * Math.pow(1 - fadeT, 1.55);
+            if (p >= 0.46 && p < 0.62) {
+              flash = smooth(0.46, 0.62, p) * 0.28;
+            } else if (p >= 0.62 && p <= 0.86) {
+              flash = 0.28 * (1 - smooth(0.62, 0.86, p));
             }
           }
-          actCanopy.style.setProperty("--kc-citadel-scale", scale.toFixed(4));
-          actCanopy.style.setProperty("--kc-citadel-tx", tx.toFixed(1) + "px");
-          actCanopy.style.setProperty("--kc-citadel-ty", ty.toFixed(1) + "px");
           actCanopy.style.setProperty("--kc-citadel-flash", flash.toFixed(3));
-          actCanopy._kcBattle = { p, scale, tx, ty, flash };
+          actCanopy._kcBattle = { p, flash };
         }
 
         /* Act 3 Self-Drawing SVG Constellation */
