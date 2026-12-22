@@ -5,12 +5,21 @@
 [![Release](https://img.shields.io/badge/release-v3.0.0-ffd285?style=flat-square&labelColor=0b1612)](https://github.com/avescheong/Hero-Kai-Pythonia-Adventures/releases/tag/v3.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8cf0bd?style=flat-square&labelColor=0b1612)](LICENSE)
 [![Live Site](https://img.shields.io/badge/Netlify-kaipy.netlify.app-79d8e6?style=flat-square&labelColor=0b1612)](https://kaipy.netlify.app/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-avescheong.github.io-8cf0bd?style=flat-square&labelColor=0b1612)](https://avescheong.github.io/Hero-Kai-Pythonia-Adventures/)
 ![Bilingual](https://img.shields.io/badge/Languages-EN%20%7C%20%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87%20%7C%20%E9%9B%99%E8%AA%9E-1e3a2f?style=flat-square&labelColor=0b1612)
 ![Zero Dependencies](https://img.shields.io/badge/Stack-Pure%20HTML%20%2F%20CSS%20%2F%20JS-264035?style=flat-square&labelColor=0b1612)
 
 **Teaching kids Python through an interactive, illustrated storybook adventure—so children fall in love with coding, problem-solving, and kindness.**
 
 Instead of starting with dry syntax drills or intimidating textbooks, this website invites young learners to step into **Pythonia** alongside **11-year-old Hero Kai** and his loyal golden-tan puppy **String**. Every Python concept is experienced as a **living magical spell** needed to help villagers, heal nature, outsmart glitches, and restore the Citadel of Core.
+
+---
+
+## Latest Highlights (December 2026)
+
+- **Learning Hub "Living Spellbook Atlas" (`hub.html`)**: Promoted the **12 Interactive Pythonia Lesson Sanctuaries** to #1 right beneath the sticky header, featuring a **Live Cinema Preview Stage**, dynamic Act filters (`All 12` · `Act I` · `Act II` · `Act III` with a 2×2 showcase layout), auto-targeted **Continue Next Quest →**, **7-gem mastery constellation**, keyboard arrow navigation, and interactive **Mode 1 (Guided Rune Typing) / Mode 2 (Free-Cast Sandbox)** toggles.
+- **Parallax Banana 3 Dual-Aspect Stages & Full HD Citadel Remaster (`index.html`, `css/09-parallax-stages.css`, `js/modules/parallax-banana-stages.js`)**: Replaced the legacy Act IV Citadel morph video and static Act V background with **18 dual-aspect WebP parallax layers** (`assets/parallax/`). Remastered all 8 Act IV Citadel layers to **Full HD** (`1920×1080` desktop / `1080×1920` mobile) with pixel-locked Obsidian → Golden Dawn transitions, clean magenta de-spill, and ultrawide vertical framing.
+- **Quiet Illuminated Storybook Redesign & Act II Rail Ambient Video**: Unified single-row frosted header across `index.html`, `comic.html`, and `hub.html`; relocated the looping Kai & String forest running video to `#act-rail` with a calm static backdrop on `#act-briefing`; fixed 6 UI/lightbox/filter/certificate bugs and completed a 10-point Cinema Visual Polish pass (`0` `transition: all`, `0px` mobile/desktop overflow).
 
 ---
 
@@ -121,7 +130,7 @@ Pythonia was written around three timeless character pillars—**Love Yourself**
 
 ---
 
-## Clean Website Structure (`706` Production Files)
+## Clean Website Structure (`726` Production Files)
 
 Pure static HTML / CSS / JavaScript — **no Node.js, no bundler, no backend database required**:
 
@@ -131,7 +140,7 @@ Hero_Kai_Story_Website/
 ├── CHANGELOG.md                    # Release history (v3.0.0+)
 ├── README.md                       # Complete bilingual platform & curriculum guide
 ├── index.html                      # Storybook Home (5-act handscroll, Story Trailer, 52-scene reader & Certificate)
-├── hub.html                        # Learning Hub (Hero Spell Console, 12 NPC Cards, 12 Sanctuaries, Cinema, Teacher Mode)
+├── hub.html                        # Learning Hub (Living Spellbook Atlas · 12 Sanctuaries, Hero Console, 12 NPCs, Cinema, Teacher Mode)
 ├── comic.html                      # Webtoon Comic Reader (Vol. 1 & 2 · 20 episodes, Hyperframe Stage, 20 Seals Passport)
 ├── webtoon_manifest.json           # Canonical metadata for all 20 Vol. 1 & Vol. 2 comic episodes & tiles
 ├── netlify.toml                    # Netlify security & cache headers for /assets/*, /sanctuaries/*, /comics/*
@@ -143,13 +152,14 @@ Hero_Kai_Story_Website/
 ├── css/
 │   ├── 01-tokens-base.css .. 06-responsive.css      # Core storybook stylesheets
 │   ├── 08-intro-briefing.css                        # Story Trailer theater band, Hero card & cinema modal
+│   ├── 09-parallax-stages.css                       # Dual-aspect Parallax Banana 3 stages (Act IV Citadel & Act V Sanctuary)
 │   └── 01-comic-tokens.css .. 07-comic-hyperframe.css # Comic reader & Living Biome Hyperframe styles
 ├── js/
 │   ├── main.js                                      # Storybook application bootstrapper
 │   ├── app.js                                       # Comic reader bootstrapper (modules in js/modules/*.module.js)
 │   ├── core/                                        # Bilingual i18n dictionary, app state store & module registry
 │   ├── data/                                        # Offline file:// safe fallbacks (world & Jing Si)
-│   └── modules/                                     # Music ducking, scrollmap, Citadel VFX, intro-briefing, reader, codex & seal exporter
+│   └── modules/                                     # Music ducking, scrollmap, Citadel VFX, parallax stages, intro-briefing, reader, codex & seal exporter
 ├── chapters/
 │   ├── chapter-01.html .. chapter-13.html           # 13 Beginner chapter readers (4 scenes + spell box + Sanctuary CTA)
 │   └── chapter-01-advance.html .. -13-advance.html  # 13 Advance chapter readers (scroll-unfolding full story + Sanctuary CTA)
@@ -165,6 +175,7 @@ Hero_Kai_Story_Website/
     ├── scenes-mobile/              # 52 mobile portrait WebP panels (768×1376 v5.3)
     ├── cast/                       # 8 character portraits (used in chapters, codex & certificate)
     ├── hub/                        # 16 painterly NPC portraits (4:5 cards), exercise covers & spellbook banner
+    ├── parallax/                   # 18 dual-aspect WebP layers (Full HD Act IV Citadel + Act V Dawn Sanctuary)
     ├── animations/                 # 10 Full HD MP4 story & showcase clips (Hero Vortex backdrop & Story Cinema)
     ├── introvideo/                 # 2 +faststart 1080p Story Trailer MP4s (EN & 繁體中文) + 3 WebP posters
     ├── audio/                      # spinning-in-three.mp3, peaceful.mp3 & spell-chime.mp3
@@ -173,7 +184,7 @@ Hero_Kai_Story_Website/
 
 ---
 
-## Local Preview, Netlify Hosting & Releases
+## Local Preview, GitHub Pages, Netlify & Releases
 
 ### Run Locally
 Serve from any static HTTP server (recommended so `fetch("data/...")`, HTTP byte-range video seeking, same-origin `localStorage` progress sync, and scroll scrubbing work smoothly in every browser):
@@ -188,6 +199,13 @@ Then open:
 - Webtoon Comic (Vol. 1 & 2): `http://localhost:8080/comic.html` (or jump straight to an episode via `comic.html#ep=02`)
 
 To preview on a phone over the same Wi-Fi, open `http://<your-PC-IP>:8080/comic.html`.
+
+### Live Deployment on GitHub Pages
+Configured with `.nojekyll` and relative subpath-safe links (set **Settings → Pages → Source: Deploy from a branch → `main` / `(root)`**):
+- Storybook Home: `https://avescheong.github.io/Hero-Kai-Pythonia-Adventures/`
+- Learning Hub (Living Spellbook Atlas): `https://avescheong.github.io/Hero-Kai-Pythonia-Adventures/hub.html`
+- Webtoon Comic: `https://avescheong.github.io/Hero-Kai-Pythonia-Adventures/comic.html`
+- Interactive Sanctuaries: `https://avescheong.github.io/Hero-Kai-Pythonia-Adventures/sanctuaries/Scroll_01_VOICE_Sanctuary.html` .. `Scroll_11_EPILOGUE_Sanctuary.html`
 
 ### Live Deployment on Netlify
 Connected to `Hero-Kai-Pythonia-Adventures` and published at `https://kaipy.netlify.app/`:
