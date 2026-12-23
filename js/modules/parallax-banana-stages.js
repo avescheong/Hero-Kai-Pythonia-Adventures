@@ -22,8 +22,46 @@
     init() {
       const finePointerMQ = window.matchMedia("(hover: hover) and (pointer: fine)");
 
-      /* ---- 1. Parallax Banana 3 2.5D Pointer & Spotlight Engine ---------- */
+      /* ---- 1. Parallax Banana 3 GPU Decode Pre-Warmer & Pointer Engine --- */
       const stageSections = [...document.querySelectorAll("[data-pb-stage]")];
+      const warmedSections = new WeakSet();
+
+      const warmStageImages = (section) => {
+        if (!section || warmedSections.has(section)) return;
+        warmedSections.add(section);
+        section.querySelectorAll(".kc-pb-plane img").forEach((img) => {
+          const decodeImg = () => {
+            if (typeof img.decode === "function") img.decode().catch(() => {});
+          };
+          if (img.complete) decodeImg();
+          else img.addEventListener("load", decodeImg, { once: true });
+        });
+      };
+
+      if (stageSections.length) {
+        if ("IntersectionObserver" in window) {
+          const warmIO = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              warmStageImages(entry.target);
+              warmIO.unobserve(entry.target);
+            });
+          }, { rootMargin: "1200px 0px" });
+          stageSections.forEach((sec) => warmIO.observe(sec));
+        }
+
+        const scheduleIdleWarmup = () => {
+          const run = () => stageSections.forEach(warmStageImages);
+          if (typeof window.requestIdleCallback === "function") {
+            window.requestIdleCallback(run, { timeout: 2500 });
+          } else {
+            window.setTimeout(run, 900);
+          }
+        };
+        if (document.readyState === "complete") scheduleIdleWarmup();
+        else window.addEventListener("load", scheduleIdleWarmup, { once: true });
+      }
+
       const stageStates = stageSections
         .map((section) => {
           const frame = section.querySelector(".kc-pb-frame");
